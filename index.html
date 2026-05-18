@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수능 논리력 — Part 2. 빈칸 추론 완전판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#161210;--paper:#faf7f2;--cream:#f2ece0;--ivory:#ede6d4;
+  --gold:#b8840a;--gold-lt:#d4a832;
+  --rust:#8b2e12;--teal:#0f5c5c;--cobalt:#142e5c;--plum:#4a2060;--sage:#2e5c2e;
+  --border:#ddd5c0;--border-lt:#ede6d4;
+  --K:#142e5c;--S:#0f5c5c;--M:#8b2e12;--H:#4a2060;--G:#2e5c2e;
+  --K-bg:rgba(20,46,92,.07);--S-bg:rgba(15,92,92,.07);
+  --M-bg:rgba(139,46,18,.07);--H-bg:rgba(74,32,96,.07);--G-bg:rgba(46,92,46,.07);
+  --COG:#a07000;--COG-bg:rgba(200,160,0,.08);
+  --DIS:#c8005a;--DIS-bg:rgba(200,0,90,.07);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;overflow-x:hidden}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── COVER ── */
+.cover{min-height:100vh;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:60px 40px;text-align:center;}
+.cover::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 20% 70%,rgba(15,92,92,.18) 0%,transparent 60%),
+  radial-gradient(ellipse 40% 60% at 80% 25%,rgba(20,46,92,.15) 0%,transparent 60%),
+  repeating-linear-gradient(0deg,transparent,transparent 47px,rgba(255,255,255,.02) 47px,rgba(255,255,255,.02) 48px);}
+.cover-inner{position:relative;max-width:880px;width:100%}
+.cover-series{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;border:1px solid rgba(184,132,10,.4);padding:6px 22px;margin-bottom:36px;}
+.cover h1{font-family:'Noto Serif KR',serif;font-size:clamp(28px,5.5vw,56px);color:#fff;font-weight:900;line-height:1.15;margin-bottom:10px;}
+.cover h1 em{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold-lt)}
+.cover-sub{font-size:14px;color:rgba(255,255,255,.5);letter-spacing:.06em;margin-bottom:10px;}
+.cover-key{font-size:13px;color:rgba(255,255,255,.35);letter-spacing:.08em;margin-bottom:44px;font-family:'IBM Plex Mono',monospace}
+
+.theory-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px;}
+.tp{padding:5px 14px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.04em;border:1.5px solid;}
+.tp-k{color:#8ab0ff;border-color:#8ab0ff}.tp-s{color:#80fff0;border-color:#80fff0}
+.tp-m{color:#ffb090;border-color:#ffb090}.tp-h{color:#c8aaff;border-color:#c8aaff}
+.tp-g{color:#aaffaa;border-color:#aaffaa}.tp-cog{color:#ffee80;border-color:#ffee80}
+.tp-dis{color:#ffaacc;border-color:#ffaacc}
+
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:rgba(255,255,255,.06);width:100%;border:1px solid rgba(255,255,255,.08);}
+.toc a{background:rgba(0,0,0,.4);color:rgba(255,255,255,.6);text-decoration:none;padding:12px 14px;font-size:12px;transition:all .2s;display:block;}
+.toc a:hover{background:rgba(15,92,92,.25);color:#80fff0}
+.toc a span{display:block;font-size:9px;font-family:'IBM Plex Mono',monospace;opacity:.4;margin-bottom:3px;letter-spacing:.12em;text-transform:uppercase;}
+
+/* ── NAV ── */
+.nav{position:sticky;top:0;z-index:200;background:rgba(250,247,242,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);display:flex;align-items:stretch;overflow-x:auto;padding:0 28px;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none}
+.nav-brand{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;color:var(--teal);padding:0 18px 0 0;margin-right:14px;border-right:1px solid var(--border);display:flex;align-items:center;white-space:nowrap;flex-shrink:0;}
+.nav a{text-decoration:none;color:#777;font-size:12px;font-weight:500;padding:0 11px;display:flex;align-items:center;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .15s;min-height:46px;}
+.nav a:hover,.nav a.active{color:var(--ink);border-bottom-color:var(--teal)}
+
+/* ── LAYOUT ── */
+.page{max-width:1280px;margin:0 auto;padding:60px 36px}
+@media(max-width:640px){.page{padding:36px 18px}}
+
+/* ── BLANK-SPECIFIC: STRATEGY BOX ── */
+.blank-strategy{
+  background:linear-gradient(135deg,rgba(15,92,92,.08),rgba(20,46,92,.06));
+  border:1.5px solid rgba(15,92,92,.25);
+  padding:20px 24px;margin-bottom:32px;
+}
+.bs-title{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;}
+.bs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.bs-card{background:#fff;border:1px solid var(--border);padding:12px 14px;font-size:12.5px}
+.bs-card-title{font-weight:700;font-size:12px;margin-bottom:6px;color:var(--teal)}
+.bs-card p{color:#555;line-height:1.6}
+.bs-card strong{color:var(--teal)}
+
+/* ── PASSAGE CARD ── */
+.pcard{background:#fff;border:1px solid var(--border);margin-bottom:56px;box-shadow:0 1px 4px rgba(0,0,0,.05),0 8px 32px rgba(0,0,0,.04);}
+.pmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 20px;background:var(--cream);border-bottom:1px solid var(--border);font-size:11.5px;}
+.pid{font-family:'IBM Plex Mono',monospace;color:#888;letter-spacing:.08em}
+.qbadge{font-size:10px;font-weight:700;padding:2px 9px;border-radius:3px;letter-spacing:.05em;}
+.qb-blank{background:#d4edda;color:#155724}
+.scope-tag{font-size:11px;background:var(--teal);color:#fff;padding:2px 8px;font-family:'IBM Plex Mono',monospace;font-weight:700;letter-spacing:.06em}
+.macro-tag{margin-left:auto;font-size:11px;font-weight:700;color:var(--G);font-family:'IBM Plex Mono',monospace;display:flex;align-items:center;gap:4px;}
+
+/* ── BLANK BOX ── */
+.blank-indicator{
+  display:inline-block;
+  min-width:110px;border-bottom:2.5px solid var(--ink);
+  padding:0 6px;margin:0 3px;
+  background:repeating-linear-gradient(90deg,var(--ink),var(--ink) 6px,transparent 6px,transparent 10px) 0 100%/10px 2px no-repeat;
+  font-size:12px;color:rgba(0,0,0,.0);user-select:none;
+  position:relative;vertical-align:middle;
+}
+.blank-indicator::after{content:'빈칸';position:absolute;top:0;left:50%;transform:translateX(-50%);color:var(--teal);font-size:10px;font-family:'IBM Plex Mono',monospace;font-weight:700;white-space:nowrap}
+
+/* Signal bar */
+.signal-bar{padding:8px 20px;background:var(--ivory);border-bottom:1px solid var(--border-lt);font-size:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.sig-tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;font-weight:700;padding:2px 8px;background:var(--teal);color:#fff;letter-spacing:.08em;}
+.sig-note{color:#666;font-style:italic;font-size:12px}
+
+/* Two-column body */
+.pbody{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+@media(max-width:900px){.pbody{grid-template-columns:1fr}}
+.pcol-en{padding:22px 20px 18px;border-right:1px solid var(--border);}
+.pcol-kr{padding:22px 20px 18px;background:rgba(250,247,242,.5);}
+.en-text{font-family:'Noto Serif KR',serif;font-size:14.5px;line-height:2.1;color:#1a1410;}
+.kr-text{font-size:13.5px;line-height:2;color:#333;}
+
+/* Annotations */
+.ann{position:relative;cursor:pointer;border-radius:2px;transition:background .1s}
+.ann-K{background:var(--K-bg);border-bottom:2px solid var(--K)}
+.ann-S{background:var(--S-bg);border-bottom:2px solid var(--S)}
+.ann-M{background:var(--M-bg);border-bottom:2px solid var(--M)}
+.ann-H{background:var(--H-bg);border-bottom:2px solid var(--H)}
+.ann-G{background:var(--G-bg);border-bottom:2px solid var(--G)}
+.ann-COG{background:var(--COG-bg);border-bottom:2px solid var(--COG)}
+.ann-DIS{background:var(--DIS-bg);border-bottom:2px solid var(--DIS)}
+.ann-BLANK{background:rgba(15,92,92,.15);border-bottom:3px solid var(--teal);cursor:default}
+.ann:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:0;background:var(--ink);color:#fff;font-size:11px;padding:7px 11px;width:250px;line-height:1.5;z-index:50;pointer-events:none;white-space:normal;font-family:'Noto Sans KR',sans-serif;font-style:normal;border-radius:2px;box-shadow:0 4px 16px rgba(0,0,0,.25);}
+
+/* ── ANALYSIS ── */
+.analysis{padding:0 20px 20px;border-top:1px solid var(--border-lt);}
+.tab-nav{display:flex;gap:0;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.tab-nav::-webkit-scrollbar{display:none}
+.tbtn{padding:10px 14px;font-size:11.5px;font-weight:700;cursor:pointer;border:none;background:none;color:#888;border-bottom:2.5px solid transparent;transition:all .15s;white-space:nowrap;font-family:'Noto Sans KR',sans-serif;}
+.tbtn:hover{color:var(--ink)}.tbtn.on{color:var(--ink);border-bottom-color:var(--teal)}
+.tab-pane{display:none;padding-top:14px}.tab-pane.on{display:block}
+
+/* Kintsch props */
+.prop-list{list-style:none;margin-top:6px}
+.prop-list li{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:4px 0;border-bottom:1px dashed var(--border-lt);font-size:12.5px;align-items:start;}
+.prop-list li:last-child{border:none}
+.pln{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#bbb;margin-top:2px;}
+.pl-macro{font-weight:700;color:var(--K)}.pl-macro .pln{color:var(--K)}
+.pl-blank{font-weight:700;color:var(--teal)}.pl-blank .pln{color:var(--teal)}
+.pl-badge{font-size:9px;font-family:'IBM Plex Mono',monospace;font-weight:700;padding:1px 5px;background:var(--teal);color:#fff;border-radius:2px;vertical-align:middle;margin-left:4px;}
+
+/* Blank scope visual */
+.scope-box{
+  background:rgba(15,92,92,.06);border:1.5px solid rgba(15,92,92,.25);
+  padding:14px 16px;margin-top:10px;
+}
+.scope-title{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.15em;text-transform:uppercase;margin-bottom:10px}
+.scope-pyramid{display:flex;flex-direction:column;gap:6px}
+.scope-level{padding:8px 12px;font-size:12px;border-left:4px solid var(--teal);display:flex;align-items:center;justify-content:space-between;}
+.sl-1{background:rgba(15,92,92,.12);border-left-width:6px;font-weight:700;font-size:13px}
+.sl-2{background:rgba(15,92,92,.07);}
+.sl-3{background:rgba(15,92,92,.04);font-style:italic}
+.sl-label{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--teal);margin-left:auto;letter-spacing:.08em}
+
+/* Sit dims */
+.sit-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;}
+.sit-dim{background:var(--S-bg);border:1px solid rgba(15,92,92,.2);padding:8px 10px;font-size:12px;}
+.sd-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--S);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:3px;}
+
+/* Meta table */
+.meta-tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.meta-tbl th{background:var(--M-bg);padding:5px 8px;text-align:left;font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--M);border-bottom:2px solid rgba(139,46,18,.2);}
+.meta-tbl td{padding:5px 8px;border-bottom:1px solid rgba(139,46,18,.1);vertical-align:top;}
+.mk{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--M);font-size:11px}
+.mtype{font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap;}
+.mt-fr{background:#fde8e8;color:#7a1a1a}.mt-tr{background:#fef3cd;color:#7a5000}
+.mt-hd{background:#e8f0fe;color:#142e5c}.mt-bo{background:#e8fef0;color:#1a7a3a}
+.mt-en{background:#fee8f0;color:#7a1a5a}.mt-at{background:#f0e8fe;color:#4a2060}
+.mt-ev{background:#e8fafe;color:#0f5c5c}
+
+/* Halliday */
+.coh-list{list-style:none;margin-top:6px}
+.coh-item{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:5px 0;border-bottom:1px dashed rgba(74,32,96,.12);font-size:12.5px;align-items:start;}
+.coh-item:last-child{border:none}
+.coh-lbl{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--H);text-transform:uppercase;letter-spacing:.06em;text-align:right;padding-right:8px;border-right:2px solid rgba(74,32,96,.2);padding-top:2px;}
+.coh-body{color:#333;line-height:1.6}
+.coh-arr{color:var(--H);font-weight:700}
+
+/* Cognitive block */
+.cog-block{padding:14px 16px;background:var(--COG-bg);border-left:3px solid var(--COG);margin-top:10px;font-size:12.5px}
+.cog-title{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--COG);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.cog-body{color:#333;line-height:1.7}
+.cog-body strong{color:var(--COG)}
+
+/* Discourse block */
+.dis-block{padding:14px 16px;background:var(--DIS-bg);border-left:3px solid var(--DIS);margin-top:10px;font-size:12.5px}
+.dis-title{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--DIS);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.dis-body{color:#333;line-height:1.7}
+.dis-body strong{color:var(--DIS)}
+
+/* Flow grid */
+.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+@media(max-width:640px){.flow-grid{grid-template-columns:1fr}}
+.flow-item{background:var(--cream);border:1px solid var(--border);padding:12px 14px;font-size:12px}
+.flow-num{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.flow-en{font-family:'Noto Serif KR',serif;font-size:12.5px;margin-bottom:4px;color:#1a1410}
+.flow-kr{font-size:12px;color:#555;margin-bottom:5px}
+.flow-dev{font-size:11px;background:#fff;border:1px solid var(--border-lt);padding:4px 8px;color:#444;line-height:1.5}
+.dev-tag{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--H);margin-right:4px}
+
+/* Wrong answer */
+.wrong-tbl{border:1px solid var(--border);overflow:hidden;margin-top:12px}
+.wrong-hd{background:var(--ink);color:var(--gold);padding:9px 16px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
+.wr{display:grid;grid-template-columns:90px 1fr 1fr;border-bottom:1px solid var(--border);font-size:12px}
+.wr:last-child{border:none}
+.wr-type{padding:10px;background:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:700;border-right:1px solid var(--border);display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center;gap:3px}
+.wr-body{padding:10px;border-right:1px solid var(--border);color:#333;line-height:1.6}
+.wr-eg{padding:10px;color:#555;font-style:italic;line-height:1.6}
+@media(max-width:600px){.wr{grid-template-columns:1fr}.wr-type,.wr-body{border-right:none;border-bottom:1px solid var(--border)}}
+
+/* Paraphrase chain */
+.para-chain{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;margin:12px 0;border:1px solid var(--border);font-size:12px}
+@media(max-width:640px){.para-chain{grid-template-columns:1fr}}
+.pc-node{padding:12px;font-size:12px}
+.pc-node:nth-child(1){background:var(--K-bg)}
+.pc-node:nth-child(3){background:var(--G-bg)}
+.pc-node:nth-child(5){background:rgba(15,92,92,.07)}
+.pc-arrow{display:flex;align-items:center;justify-content:center;padding:0 8px;color:var(--gold);font-weight:700;background:var(--cream);border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.pc-label{font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:5px}
+.pc-node:nth-child(1) .pc-label{color:var(--K)}
+.pc-node:nth-child(3) .pc-label{color:var(--G)}
+.pc-node:nth-child(5) .pc-label{color:var(--teal)}
+
+/* Macro flow */
+.macro-flow-wrap{padding:14px 20px;border-top:1px solid var(--border-lt);background:rgba(46,92,46,.04);}
+.mfw-title{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--G);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;}
+.macro-steps{display:flex;gap:0;flex-wrap:wrap}
+.mstep{flex:1;min-width:110px;background:#fff;border:1px solid var(--border);border-right:none;padding:9px 12px;position:relative;font-size:11.5px}
+.mstep:last-child{border-right:1px solid var(--border)}
+.mstep::after{content:'▶';position:absolute;right:-8px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--G);z-index:1;background:var(--paper);padding:2px 0}
+.mstep:last-child::after{display:none}
+.mstep-lbl{font-family:'IBM Plex Mono',monospace;font-size:8.5px;font-weight:700;color:var(--G);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:4px}
+.mstep-body{color:#444;line-height:1.4}
+
+/* Q Box */
+.qbox{padding:18px 20px;border-top:1px solid var(--border);background:var(--cream);}
+.qbox-type{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:#999;letter-spacing:.15em;text-transform:uppercase;display:block;margin-bottom:6px;}
+.qbox-given{background:var(--ink);color:#fff;padding:12px 16px;margin-bottom:12px;font-family:'Noto Serif KR',serif;font-size:14px;line-height:1.9;position:relative;}
+.qbox-given::before{content:'다음 빈칸에 들어갈 말';position:absolute;top:-9px;left:14px;background:var(--teal);color:#fff;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:2px 8px;letter-spacing:.1em;}
+.opts{list-style:none;display:flex;flex-direction:column;gap:5px}
+.opt{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;padding:7px 12px;border:1.5px solid transparent;background:#fff;cursor:pointer;transition:all .15s;line-height:1.5;}
+.opt:hover{border-color:var(--teal);background:#f5fffe}
+.opt.correct{border-color:var(--sage);background:var(--G-bg)}
+.opt.wrong{border-color:var(--rust);background:var(--M-bg);text-decoration:line-through;opacity:.6}
+.on{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;min-width:18px;color:#888;margin-top:1px}
+.opt.correct .on{color:var(--G)}.opt.wrong .on{color:var(--M)}
+.ans-reveal{margin-top:10px;padding:14px 16px;background:rgba(46,92,46,.07);border-left:3px solid var(--sage);font-size:12.5px;display:none;line-height:1.7}
+.ans-reveal.show{display:block}
+.ans-reveal strong{color:var(--sage)}
+.show-btn{display:block;width:100%;margin-top:8px;padding:8px;border:1.5px dashed var(--sage);background:none;color:var(--sage);font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.08em;font-family:'Noto Sans KR',sans-serif;transition:all .2s}
+.show-btn:hover{background:var(--G-bg)}
+
+/* Vocab */
+.vocab-section{padding:0 20px 14px;border-top:1px solid var(--border-lt)}
+.vocab-title{font-family:'IBM Plex Mono',monospace;font-size:10px;color:#888;letter-spacing:.18em;text-transform:uppercase;padding:10px 0 7px;}
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:3px}
+.vi{display:grid;grid-template-columns:auto 1fr;border:1px solid var(--border-lt);overflow:hidden;font-size:12px}
+.vw{padding:5px 9px;background:var(--cream);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;border-right:1px solid var(--border-lt);white-space:nowrap}
+.vm{padding:5px 9px;color:#444}
+
+/* Practice */
+.practice-card{border:1px solid var(--border);margin-bottom:28px;background:#fff}
+.practice-meta{background:var(--ivory);padding:8px 16px;border-bottom:1px solid var(--border);font-size:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.practice-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+@media(max-width:720px){.practice-grid{grid-template-columns:1fr}}
+.prac-col{padding:18px;font-family:'Noto Serif KR',serif;font-size:13.5px;line-height:2;}
+.prac-col:first-child{border-right:1px solid var(--border-lt)}
+
+/* Section head */
+.sec-head{border-top:2px solid var(--ink);padding-top:28px;margin-bottom:36px;margin-top:60px}
+.sec-head:first-of-type{margin-top:0}
+.sec-num{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--teal);text-transform:uppercase;margin-bottom:8px;}
+.sec-head h2{font-family:'Noto Serif KR',serif;font-size:clamp(20px,3vw,32px);font-weight:700;margin-bottom:8px}
+.sec-head p{font-size:13px;color:#666;border-left:3px solid var(--teal);padding-left:12px;font-style:italic;line-height:1.6}
+
+/* Theory panel */
+.theory-panel{background:var(--ink);color:#fff;padding:0;margin-bottom:28px;overflow:hidden;}
+.tp-head{padding:26px 30px;position:relative;overflow:hidden;}
+.tp-head::before{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;background:radial-gradient(circle,rgba(15,92,92,.25) 0%,transparent 70%);}
+.tp-eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--teal);text-transform:uppercase;margin-bottom:10px;}
+.tp-head h3{font-family:'Playfair Display',serif;font-size:clamp(18px,2.5vw,24px);color:#fff;margin-bottom:8px;position:relative}
+.tp-head p{font-size:13px;color:rgba(255,255,255,.6);line-height:1.7;position:relative;max-width:700px}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;}
+.tp-card{padding:18px;border-right:1px solid rgba(255,255,255,.08);border-top:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);}
+.tp-card:last-child{border-right:none}
+.tp-card h4{font-size:13px;margin-bottom:8px;color:#fff}
+.tp-card p{font-size:12px;color:rgba(255,255,255,.65);line-height:1.7}
+.tp-card strong{color:#80fff0}
+
+/* 4-step checklist */
+.checklist{background:var(--ink);color:#fff;padding:40px;margin-top:40px;position:relative;overflow:hidden}
+.checklist::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(15,92,92,.25) 0%,transparent 70%)}
+.cl-eye{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.3em;color:var(--teal);text-transform:uppercase;margin-bottom:10px;position:relative}
+.cl-title{font-family:'Playfair Display',serif;font-size:clamp(18px,2.5vw,24px);color:#fff;margin-bottom:24px;position:relative}
+.cl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;position:relative}
+.cl-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:16px}
+.cl-step{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:700;color:var(--teal);margin-bottom:5px}
+.cl-name{font-size:14px;font-weight:700;margin-bottom:6px;color:#fff}
+.cl-desc{font-size:12px;color:rgba(255,255,255,.65);line-height:1.6}
+
+footer{background:var(--ink);color:rgba(255,255,255,.35);text-align:center;padding:36px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;margin-top:80px}
+footer strong{color:var(--teal);font-size:13px;display:block;margin-bottom:8px}
+footer a{color:var(--teal);text-decoration:none}
+
+
+/* ── EXCLUSIVE 이론 패널 (추가) ── */
+.ex-ch{background:var(--ink);color:#fff;padding:0;margin-bottom:16px;overflow:hidden;}
+.ex-ch-head{padding:18px 24px;position:relative;overflow:hidden;}
+.ex-ch-head::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(184,132,10,.18) 0%,transparent 70%);}
+.ex-ch-eye{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;position:relative;}
+.ex-ch-head h3{font-family:'Playfair Display',serif;font-size:clamp(16px,2.2vw,22px);color:#fff;margin-bottom:6px;position:relative;}
+.ex-ch-head p{font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.7;position:relative;max-width:700px;}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;}
+.ex-card{padding:16px 18px;border-right:1px solid rgba(255,255,255,.07);border-top:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.03);}
+.ex-card:last-child{border-right:none;}
+.ex-card h4{font-size:13px;margin-bottom:8px;color:#fff;}
+.ex-card p{font-size:12px;color:rgba(255,255,255,.65);line-height:1.75;}
+.ex-card strong{color:var(--gold-lt);}
+.ex-pill{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:2px 7px;border-radius:2px;margin:2px 2px 0 0;vertical-align:middle;}
+.ex-pill-cog{background:rgba(26,58,107,.3);color:#8ab4ff;border:1px solid rgba(138,180,255,.25);}
+.ex-pill-dis{background:rgba(92,26,107,.3);color:#c8aaff;border:1px solid rgba(200,170,255,.25);}
+.ex-pill-info{background:rgba(26,107,58,.3);color:#80ffb0;border:1px solid rgba(128,255,176,.25);}
+.ex-pill-rhet{background:rgba(107,26,26,.3);color:#ffaaaa;border:1px solid rgba(255,170,170,.25);}
+.ex-pill-neuro{background:rgba(107,92,26,.3);color:#ffe080;border:1px solid rgba(255,224,128,.25);}
+.ex-pill-comp{background:rgba(58,26,107,.3);color:#b0a0ff;border:1px solid rgba(176,160,255,.25);}
+.ex-pill-exam{background:rgba(107,26,74,.3);color:#ffaacc;border:1px solid rgba(255,170,204,.25);}
+.ex-footer-bar{padding:10px 18px;border-top:1px solid rgba(255,255,255,.07);background:rgba(184,132,10,.07);font-size:11.5px;color:rgba(255,255,255,.65);line-height:1.6;}
+.ex-footer-bar strong{color:var(--gold);}
+
+
+</style>
+</head>
+<body>
+
+<!-- ── COVER ── -->
+<div class="cover" id="top">
+  <div class="cover-inner">
+    <div class="cover-series">수능 논리력 완전판 · Part 2 of 5</div>
+    <h1>빈칸 추론<br><em>완전 해부</em></h1>
+    <p class="cover-sub">13개 분석 지문 + 13개 실전 변형 + 오로지 맥락 안에서</p>
+    <p class="cover-key">핵심: 빈칸 = 거시명제의 핵심어 / 정답 = 지문 내용의 paraphrase</p>
+    <div class="theory-pills">
+      <span class="tp tp-k">🔵 Kintsch 명제분석</span>
+      <span class="tp tp-s">🟢 상황모델 5-D</span>
+      <span class="tp tp-m">🔴 Metadiscourse</span>
+      <span class="tp tp-h">🟣 Halliday 결속</span>
+      <span class="tp tp-g">🟩 Macro 구조</span>
+      <span class="tp tp-cog">🟡 인지언어학</span>
+      <span class="tp tp-dis">🩷 담화론</span>
+    </div>
+    <nav class="toc">
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('theory');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>0</span>빈칸 전략</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b01');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>01</span>시차·방향</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b02');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>02</span>시간관리</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b03');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>03</span>붉은여왕</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b04');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>04</span>마음의설계도</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b05');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>05</span>탁월함연결</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b06');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>06</span>뇌=도시</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b07');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>07</span>신체→감정</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b08');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>08</span>희소성</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b09');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>09</span>비행공포</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b10');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>10</span>언어적거세</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b11');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>11</span>열정과학습</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b12');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>12</span>능력=존재</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('b13');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>13</span>시각적응</a>
+      <a href="javascript:void(0)" onclick="var el=document.getElementById('practice');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}"><span>실전</span>변형문제</a>
+    </nav>
+  </div>
+</div>
+
+<nav class="nav">
+  <span class="nav-brand">Part 2 · 빈칸</span>
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('theory');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">전략</a>
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('b01');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">01</a><a href="javascript:void(0)" onclick="var el=document.getElementById('b02');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">02</a><a href="javascript:void(0)" onclick="var el=document.getElementById('b03');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">03</a><a href="javascript:void(0)" onclick="var el=document.getElementById('b04');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">04</a>
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('b05');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">05</a><a href="javascript:void(0)" onclick="var el=document.getElementById('b06');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">06</a><a href="javascript:void(0)" onclick="var el=document.getElementById('b07');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">07</a><a href="javascript:void(0)" onclick="var el=document.getElementById('b08');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">08</a>
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('b09');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">09</a><a href="javascript:void(0)" onclick="var el=document.getElementById('b10');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">10</a><a href="javascript:void(0)" onclick="var el=document.getElementById('b11');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">11</a><a href="javascript:void(0)" onclick="var el=document.getElementById('b12');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">12</a>
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('b13');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">13</a><a href="javascript:void(0)" onclick="var el=document.getElementById('practice');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">실전</a>
+</nav>
+
+<!-- ══════════════ THEORY ══════════════ -->
+<section id="theory" class="page">
+  <div class="sec-head" style="margin-top:0">
+    <div class="sec-num">Foundation · 빈칸 추론 완전 전략</div>
+    <h2>빈칸은 거시명제의 핵심어다 — 오로지 맥락 안에서</h2>
+    <p>빈칸이 포괄하는 범위를 파악하고, 지문 내부의 논리로만 답하라. 배경지식은 함정이다.</p>
+  </div>
+
+  <!-- Core strategy -->
+  <div class="blank-strategy">
+    <div class="bs-title">🎯 빈칸 추론 핵심 원리 — Kintsch 텍스트 표상 이론 기반</div>
+    <div class="bs-grid">
+      <div class="bs-card">
+        <div class="bs-card-title">① 빈칸의 위치 파악</div>
+        <p><strong>도입부 빈칸</strong>: 지문 전체의 주제어 = 거시명제의 핵심 명사<br>
+        <strong>결론부 빈칸</strong>: 논리의 귀결 = 거시명제의 서술어/결론<br>
+        <strong>중간 빈칸</strong>: 인과 연쇄의 연결 고리 = 미시명제의 핵심</p>
+      </div>
+      <div class="bs-card">
+        <div class="bs-card-title">② 빈칸 앞뒤 맥락 분석</div>
+        <p><strong>"뒤의 설명을 포괄하는 말"</strong>: 빈칸 이후에 구체적 설명이 오면 → 빈칸 = 그 설명들의 상위 개념<br>
+        <strong>"이 내용을 포괄하는 한 단어"</strong>: 지문 전체를 압축하는 Shell Noun</p>
+      </div>
+      <div class="bs-card">
+        <div class="bs-card-title">③ Paraphrase 검증</div>
+        <p>정답 = 지문의 다른 단어로 재진술. 지문의 <strong>Synonymy·Hyponymy·Antonymy</strong>를 추적하면 정답 후보가 보인다.<br>지문 단어와 같은 단어가 정답인 경우는 드물다.</p>
+      </div>
+      <div class="bs-card">
+        <div class="bs-card-title">④ 4단계 검증 루틴</div>
+        <p><strong>Virus Code</strong>: 지문 단어 ≠ 지문 논리 역할<br>
+        <strong>Size Error</strong>: Too Narrow / Too Broad<br>
+        <strong>Reverse Logic</strong>: not/rather than 확인<br>
+        <strong>Inverse Bug</strong>: 인과 방향 역전 확인</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kintsch blank theory -->
+  <div class="theory-panel">
+    <div class="tp-head">
+      <div class="tp-eyebrow">🔵 Kintsch + 🩷 담화론 — 빈칸의 구조적 위치</div>
+      <h3>빈칸은 항상 거시구조의 결절점에 놓인다</h3>
+      <p>van Dijk의 거시구조 이론: 빈칸은 텍스트의 Nucleus(핵심 주장) 또는 그
+
+<!-- ══ EXCLUSIVE 이론 업그레이드 ══ -->
+
+<div class="ex-ch">
+  <div class="ex-ch-head">
+    <div class="ex-ch-eye">🔵 빈칸 전용 인지이론 · Kintsch C-I / Landscape / Anderson / Rumelhart</div>
+    <h3>빈칸 = 상황 모델의 핵심 구멍이다</h3>
+    <p>빈칸에 들어갈 단어를 찾는 것 = 독자의 상황 모델(Situation Model)에서 가장 결정적인 빈자리를 채우는 과정이다.</p>
+  </div>
+  <div class="ex-grid">
+    <div class="ex-card">
+      <h4>Kintsch C-I Model — 구성·통합 모델</h4>
+      <p><strong>구성 단계</strong>: 빈칸 문장 읽는 순간 관련 모든 개념 동시 활성화 (오답 단어 포함). <strong>통합 단계</strong>: 지문 전체 맥락이 노이즈를 소거 → 하나의 개념으로 수렴.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 빈칸 선지를 보기 전에 통합 단계를 완결 지어 "답의 조건"을 먼저 세우라. 그러지 않으면 구성 단계 노이즈(=오답)에 낚인다.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Anderson — 스키마 vs 지문 내부 논리</h4>
+      <p>빈칸 가장 위험한 함정: <strong>내용 스키마(배경지식)</strong>로 빈칸을 채우는 것. 수능 빈칸은 오직 지문 내부 논리로만 풀어야.<br><br>
+      Rumelhart Top-Down Distortion: 철학·과학 지문에서 "이게 상식적인데?"라는 느낌 자체가 경보 신호.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 배경지식 차단 → 지문이 정의한 좌표계 내에서만 답 역산.</p>
+    </div>
+    <div class="ex-card">
+      <h4>van den Broek — Landscape + Labov 평가 구간</h4>
+      <p>빈칸 직전 문장에 긴 수식어 삽입 → 핵심 개념 활성화 소멸 유도 = 킬러 설계.<br>
+      → <strong>Forced Refresh</strong>: 핵심 소재 의식적 유지.<br><br>
+      <strong>Labov 평가 구간</strong>: Indeed/Clearly/Importantly 등 평가 표지가 붙은 문장 = 빈칸의 가장 강력한 지향점.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 평가 표지 포착 → 해당 문장에 속도를 늦추고 빈칸 답 조건 도출.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Karmiloff-Smith — 재표상화 (RR Model)</h4>
+      <p>빈칸이 튕겨나가는 느낌이 들 때: 텍스트 읽기를 멈추고 [A → B / 조건 X에서는 A ↛ B] 같은 기호화·도식화로 <strong>재표상화</strong>.<br><br>
+      수식어를 제거하고 정보의 알맹이만 기호로 압축 → 논리 줄기 노출.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 킬러 추상 지문 = 재표상화(RR)로 단순화 후 빈칸 자리 역산.</p>
+    </div>
+  </div>
+</div>
+
+<div class="ex-ch">
+  <div class="ex-ch-head">
+    <div class="ex-ch-eye">🌐 빈칸 전용 구조론 · Fillmore / Werth / Fauconnier / Winter / Hoey</div>
+    <h3>빈칸 = 담화 공간의 빈 좌표 — 역산하라</h3>
+    <p>빈칸이 놓인 위치는 담화 공간 좌표계의 핵심 빈자리다. 대립 구조와 프레임을 매핑하면 정답이 수학적으로 결정된다.</p>
+  </div>
+  <div class="ex-grid">
+    <div class="ex-card">
+      <h4>Fillmore — Frame + 빈칸 오답 설계 원리</h4>
+      <p>빈칸 오답의 핵심 원리 = <strong>Frame Confusion</strong>:<br>
+      지문 단어 사용 + 다른 프레임으로 전환.<br><br>
+      예: "body language" 지문 → 오답: "language guides actions" (언어 프레임으로 전환).<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 지문이 설정한 프레임의 내부 논리 = 빈칸 답의 유일한 판단 기준.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Werth DST + Winter — 대칭 역산</h4>
+      <p><strong>담화 공간 좌표계</strong>: A(자연과학) vs B(인문학), 속성 X/Y. 빈칸 = B진영 속성 자리 → Not X = Y 역산.<br><br>
+      <strong>Winter 절 관계론</strong>: Matching Relation 지문에서 한쪽 속성 확인 → 반대쪽 빈칸 = 대칭 역산.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> 지문을 2D 좌표계로 단순화 → 오답이 들어설 자리 소거.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Hoey SPSE — 빈칸의 물리적 위치</h4>
+      <p>수능 고난도 빈칸의 70%: SPSE 패턴. <strong>빈칸은 항상 Solution의 핵심어 또는 Solution 도입 전제 조건에 뚫린다.</strong><br><br>
+      Problem을 확인 → Solution 방향을 역산 → 빈칸 답 도출.<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> Problem 지점에서 "필자가 어떤 Solution을 제시할 것인가?"를 먼저 예측하라.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Fauconnier — 정신 공간 + Analogy 구조</h4>
+      <p>유추(Analogy) 지문에서 빈칸: 도입부 유추의 귀결을 과학·인간·사회 영역에 재적용한 결론이 빈칸.<br><br>
+      예: 앨리스 경주 → 붉은여왕 효과 → 빈칸 = "제자리에 머문다" (유추 내부 논리의 귀결).<br><br>
+      <span class="ex-pill ex-pill-exam">핵심</span> "so it is with" / "through much the same process" = 유추 반복 표지 → 빈칸 = 유추 귀결.</p>
+    </div>
+  </div>
+</div>
+
+<div class="ex-ch">
+  <div class="ex-ch-head">
+    <div class="ex-ch-eye">🔴 빈칸 오답 설계 완전 해부 · Gavrilov / Kahneman / Chomsky / Prototype</div>
+    <h3>빈칸 오답은 3가지 원리로 설계된다 — 역이용하라</h3>
+    <p>Recognition Bias + Framing Effect + Frame Confusion. 세 원리를 체화하면 빈칸 오답이 눈에 보인다.</p>
+  </div>
+  <div class="ex-grid">
+    <div class="ex-card">
+      <h4>오답 심화 ① 서술어 명사화 함정 (Shell Game)</h4>
+      <p>지문의 동작(서술어) → 추상 명사(선지)로 변환 시 함정 설계.<br>
+      예: 지문 <em>lengthen the day</em> → 선지 <em>length</em>로 명사화. 인과관계 핵심인 <em>direction</em>과 혼동 유도.<br><br>
+      <span class="ex-pill ex-pill-exam">소거법</span> 명사화된 선지 = 항상 논리적 역할 확인. 종속변수를 독립변수 자리에 넣은 오답인지 검증.</p>
+    </div>
+    <div class="ex-card">
+      <h4>오답 심화 ② 이중 부정 Reverse Logic</h4>
+      <p>빈칸 앞 not/never/without/avoid 활용. 주제 'A'일 때 빈칸 앞 not → 빈칸 = 'B'. 오답 선지에 'A' 배치 → 기계적 정답 선택 유도.<br><br>
+      Samuelson Framing Effect: 부정 표현 포함 선지 → 뉘앙스에 속지 말고 명제 방향성(True/False)만 대조.<br><br>
+      <span class="ex-pill ex-pill-exam">소거법</span> 빈칸 직전 부정어 항상 확인. not/rather than/instead of = 방향 역전 신호.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Gavrilov — Recognition Bias 소거법</h4>
+      <p>지문 단어 3개 이상 그대로 박힌 선지 = 오답 알고리즘 경보.<br><br>
+      정답의 특징: 지문 핵심 단어 미사용 + 완전한 Paraphrasing.<br>
+      오답의 특징: 지문 핵심 단어 재활용 + 논리 관계 뒤틀기.<br><br>
+      <span class="ex-pill ex-pill-exam">소거법</span> 친숙함 완전 차단 → 주체+속성+인과 방향성만으로 판단.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Rosch Prototype + Chomsky Deep Structure</h4>
+      <p><strong>Prototype → Size Error</strong>: 빈칸 개념의 전형 사례만 포함한 선지 = Too Narrow. 지문이 다루는 정확한 범위를 확인.<br><br>
+      <strong>Chomsky Deep Structure</strong>: 정답 선지 = 심층 구조 100% 등가 + 표층 구조 완전 다름. 껍데기가 아닌 의미 뼈대로 대조.<br><br>
+      <span class="ex-pill ex-pill-exam">소거법</span> Size Error 먼저 소거 → 나머지에서 Deep Structure 등가성 확인.</p>
+    </div>
+  </div>
+  
+    <div class="ex-card">
+      <h4>Prague School FSP + Centering Theory</h4>
+      <p><strong>Theme(테마)·Rheme(레마)</strong>: 문장 앞=구정보(Theme), 문장 뒤=신정보(Rheme). 앞 Rheme → 다음 Theme 전환 = Paraphrasing의 본질.<br><br>
+      <strong>Centering 이론</strong>: Center(핵심 개체)가 다음 문장 주어로 Continuing/Retaining이면 자연스러운 연결. Shifting(갑작스러운 전환) = 단절 신호.<br><br>
+      <span class="ex-pill ex-pill-info">순서·삽입</span> Rheme→Theme 흐름 단절 = 삽입 위치. Center Shifting = 순서 경계.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Bakhtin 다성성 + Speech Act Theory</h4>
+      <p><strong>Bakhtin 다성성</strong>: 텍스트 안의 두 목소리 — ① 통념(Many people believe~) ② 필자의 진짜 주장(However~). 분리 못하면 Reverse Logic 오답에 낚임.<br><br>
+      <strong>Austin·Searle 화행론</strong>: You should~ = 의무 화행 = 주장 서술어. 수사 의문문 = 주장 화행. Consider/Think about = Engagement 마커.<br><br>
+      <span class="ex-pill ex-pill-exam">수능 핵심</span> You 뒤 동사 = 정답 핵심 서술어. 통념 문장 = 오답 소재.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Epistemic Modality + Prototype Theory</h4>
+      <p><strong>인식론적 양태 스펙트럼</strong>:<br>
+      Hedge: may/might/possibly/seems → 양보·조건 ≠ 주장<br>
+      Booster: clearly/obviously/never/must → 핵심 주장 표지<br><br>
+      <strong>Rosch 원형 이론</strong>: 개념의 Prototype에 고착 → Too Narrow 오답. 예: animal prototype=개/고양이 → 문어는 animal이지만 인식에 더 많은 자원 필요.<br><br>
+      <span class="ex-pill ex-pill-neuro">인식론</span> Booster = 정답 근거 1순위. Hedge = 통념 or 조건.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Leech 불투명성 + Bernstein 재맥락화</h4>
+      <p><strong>Leech 불투명성</strong>: 쉬운 개념을 어렵게 포장하는 담화 기술. "사람들은 보고 싶은 것만 본다" → "인간의 지각적 메커니즘은 선험적 인지 프레임에 의해 제약된다." → Chomsky 심층 구조로 즉각 환원.<br><br>
+      <strong>Bernstein 재맥락화</strong>: 수능 지문 = 원문에서 단 1단락 추출한 폐쇄계. 외부 맥락 상상 금지. 내부 논리(Internal Logic)만이 정답의 근거.<br><br>
+      <span class="ex-pill ex-pill-dis">담화론</span> 불투명한 학술 어휘 → 단순 명제로 환원 후 판단.</p>
+    </div>
+    <div class="ex-card">
+      <h4>Kempson 명제 연쇄 + Winter 절 관계론</h4>
+      <p><strong>Kempson</strong>: 앞 문장이 남긴 의미적 제약 조건(Constraint)이 다음 문장 해석을 지배. 단어는 비슷해도 의미 제약 위반 = 논리 단절 = 삽입 위치.<br><br>
+      <strong>Winter 절 관계론</strong>: 문장 간 관계는 두 패턴 수렴. <em>Logical-Sequence</em>(인과·조건) / <em>Matching Relation</em>(비교·대조). Matching 지문에서 빈칸 = 반대쪽 속성 역산.<br><br>
+      <span class="ex-pill ex-pill-info">순서·삽입·빈칸</span> 의미 연쇄 위반 감지 = 단절 위치.</p>
+    </div>
+    <div class="ex-footer-bar">
+    <strong>빈칸 4단계 기계적 시퀀스:</strong>
+    ① 빈칸 위치 파악 (도입부/결론부/조건부/유추) →
+    ② 담화 공간 좌표계에서 빈자리 확인 →
+    ③ Paraphrasing 추적 (Synonymy·Hyponymy·Antonymy) →
+    ④ Recognition Bias 차단 후 심층 구조 등가 선지 확정
+  </div>
+</div>
+
+ 직전·직후에 위치. Satellite(뒷받침)에 놓이는 경우는 드물다.</p>
+    </div>
+    <div class="tp-grid">
+      <div class="tp-card">
+        <h4>📍 도입부 빈칸 (Frame Marker 바로 뒤)</h4>
+        <p>예: "___ boosts sales" / "A key to... is ___" — 지문 전체의 주제어 = <strong>Macro-Proposition의 주어 또는 술어</strong>. 이후 전체 텍스트가 이 빈칸을 설명한다.</p>
+      </div>
+      <div class="tp-card">
+        <h4>📍 결론부 빈칸 (Conjunction 뒤)</h4>
+        <p>예: "the two species ___" / "bring into existence what we ___" — 모든 근거가 향하는 귀결점. <strong>주제 + 결론 = 정답</strong>. Therefore/Thus 바로 앞에 종종 위치.</p>
+      </div>
+      <div class="tp-card">
+        <h4>📍 조건-결과 빈칸</h4>
+        <p>예: "most people choose the option that will cause them the least ___" — 지문의 대립 구조(logic vs emotion)에서 한쪽 극단에 해당하는 단어. <strong>Antonymy로 도출</strong>.</p>
+      </div>
+      <div class="tp-card">
+        <h4>📍 유추 빈칸 (Analogy 구조)</h4>
+        <p>예: brain=city 유추에서 "no neighborhood of the brain ___" — 앞의 유추 대상(city)에 해당하는 진술을 뇌에 적용. <strong>so it is with 구문 추적</strong>이 핵심.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cognitive linguistics for blanks -->
+  <div class="theory-panel" style="margin-top:16px">
+    <div class="tp-head">
+      <div class="tp-eyebrow">🟡 인지언어학 — Frame Semantics와 빈칸 오답 설계</div>
+      <h3>오답은 지문의 단어로 잘못된 프레임을 활성화한다</h3>
+      <p>Fillmore의 Frame Semantics: 하나의 단어가 연관된 배경 지식(프레임) 전체를 활성화한다. 수능 빈칸 오답은 이 프레임 활성화를 악용한다.</p>
+    </div>
+    <div class="tp-grid">
+      <div class="tp-card">
+        <h4>🖼 Frame Confusion (프레임 혼동)</h4>
+        <p>지문: "body language" → 오답: "language guides actions" — body language 프레임에서 language 요소만 분리해 다른 의미로 활용. <strong>단어는 있지만 프레임이 다름.</strong></p>
+      </div>
+      <div class="tp-card">
+        <h4>🔄 Frame Extension (프레임 확장)</h4>
+        <p>지문: "direction of travel" → 오답: "purpose/season/length" — travel 프레임의 다른 요소들. <strong>연상은 되지만 지문 논리와 무관.</strong> 지문은 방향(east/west)에 집중.</p>
+      </div>
+      <div class="tp-card">
+        <h4>📏 Shell Noun 오용</h4>
+        <p>빈칸 = Shell Noun인 경우, 정답은 그 Shell Noun이 포장하는 내용이 지문과 일치해야 함. <strong>단어가 아닌 '채움 내용(fill)'을 검증</strong>하라.</p>
+      </div>
+      <div class="tp-card">
+        <h4>🎯 Conceptual Metaphor 추적</h4>
+        <p>"races/run" (진화) → "keep in same place" — 빨간여왕 은유. 빈칸은 이 은유 구조 안에서의 귀결. <strong>은유의 내부 논리</strong>가 정답을 결정한다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ PASSAGES ══════════════ -->
+<section class="page">
+
+  <!-- ── B01: Jet Lag / Direction ── -->
+  <div class="sec-head" id="b01">
+    <div class="sec-num">Blank 01 · 시차와 여행 방향 · C→E (인과)</div>
+    <h2>"이 내용을 포괄할 수 있는 한 단어" — 빈칸은 독립변수</h2>
+    <p>회복속도(종속변수) = f(여행의 ___)에서 빈칸은 독립변수. 이후 동쪽/서쪽 대조가 빈칸을 설명한다.</p>
+  </div>
+
+  <div class="pcard">
+    <div class="pmeta">
+      <span class="pid">BLANK-01</span>
+      <span class="qbadge qb-blank">빈칸</span>
+      <span class="scope-tag">빈칸 위치: 도입부 — 독립변수</span>
+      <span class="macro-tag">🗺 C→E</span>
+    </div>
+    <div class="signal-bar">
+      <span class="sig-tag">depends on the ___ of travel</span>
+      <span class="sig-note">빈칸 이후 전체가 빈칸의 구체적 설명 — 동쪽·서쪽 대조 = direction의 하위 개념(Hyponymy)</span>
+    </div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="en-text">
+          People differ in how quickly they can reset their biological clocks to overcome jet lag, and
+          <span class="ann ann-K" data-tip="【Kintsch P1 · 거시명제】 DEPEND(recovery-speed, ___ of travel) — 빈칸은 회복속도의 독립변수. 이후 전체 지문이 이 변수의 내용을 설명">the speed of recovery depends on the <span class="ann-BLANK" style="display:inline-block;min-width:80px;border-bottom:3px solid var(--teal);background:rgba(15,92,92,.12);padding:0 8px;color:var(--teal);font-weight:700;font-size:13px">direction</span> of travel.</span>
+          <span class="ann ann-H" data-tip="【Halliday Antonymy + Conjunction】 Generally + it's easier ... than — 비교급 구조. westward(쉬움) ↔ eastward(어려움) = direction의 두 하위 유형 (Hyponymy 결속)">Generally, it's easier to fly westward and lengthen your day than it is to fly eastward and shorten it.</span>
+          <span class="ann ann-M" data-tip="【Metadiscourse Evidence marker】 'Studies have found' = Attribution. 실증 데이터로 신뢰도 확보. 야구·미식축구 = 방향 효과의 Hyponymy 예시">This east-west difference in jet lag is sizable enough to have an impact on the performance of sports teams.</span>
+          Studies have found that teams flying westward perform significantly better than teams flying eastward in professional baseball and college football. A more recent study of more than 46,000 Major League Baseball games found additional evidence that eastward travel is tougher than westward travel.
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">
+          사람들은 시차를 극복하기 위해 생체 시계를 얼마나 빨리 재설정할 수 있는지 다르며, 회복 속도는 여행의 <strong>방향(direction)</strong>에 달려 있다. 일반적으로 동쪽으로 날아가 하루를 단축하는 것보다 서쪽으로 날아가 하루를 연장하는 것이 더 쉽다. 이 동서 시차 차이는 스포츠 팀의 경기력에 영향을 줄 만큼 크다. 서쪽 이동 팀이 동쪽 이동 팀보다 유의미하게 더 좋은 성과를 냈다.
+          <div class="scope-box">
+            <div class="scope-title">빈칸 범위 분석 (Kintsch Macro-rules)</div>
+            <div class="scope-pyramid">
+              <div class="scope-level sl-1">direction (정답) <span class="sl-label">빈칸 = 거시명제의 독립변수</span></div>
+              <div class="scope-level sl-2">eastward / westward <span class="sl-label">Hyponymy (하위 개념)</span></div>
+              <div class="scope-level sl-3">baseball, football 사례 <span class="sl-label">미시명제 (증거)</span></div>
+            </div>
+          </div>
+          <div class="cog-block" style="margin-top:10px">
+            <div class="cog-title">🟡 Frame Semantics — 오답 설계 원리</div>
+            <div class="cog-body">
+              travel 프레임 활성화 요소: <strong>purpose(목적)</strong>·<strong>season(계절)</strong>·<strong>length(기간)</strong>·<strong>cost(비용)</strong> — 모두 여행의 연관 요소지만 지문에 없음.<br>
+              지문은 오직 <strong>east vs west(방향)</strong>에만 집중. "이 내용을 포괄하는 한 단어" = direction.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis">
+      <div class="tab-nav" id="navb01">
+        <button class="tbtn on" onclick="tab('b01','k',this)">🔵 Kintsch</button>
+        <button class="tbtn" onclick="tab('b01','h',this)">🟣 Halliday</button>
+        <button class="tbtn" onclick="tab('b01','p',this)">🔗 Paraphrase 검증</button>
+        <button class="tbtn" onclick="tab('b01','w',this)">❌ 오답해부</button>
+      </div>
+      <div id="b01-k" class="tab-pane on">
+        <ul class="prop-list">
+          <li><span class="pln">P1</span><span>DIFFER(people, reset-speed) — 개인차 전제</span></li>
+          <li class="pl-blank"><span class="pln">P2</span><span>DEPEND(recovery-speed, <strong>direction</strong>-of-travel) <span class="pl-badge">빈칸 = 독립변수</span></span></li>
+          <li><span class="pln">P3</span><span>EASIER(westward) than EASTWARD — 방향별 차이 (P2의 구체화)</span></li>
+          <li><span class="pln">P4</span><span>PERFORM-BETTER(westward-teams, eastward-teams) — 실증 증거</span></li>
+          <li><span class="pln">P5</span><span>TOUGHER(eastward) than WESTWARD — P3 강화</span></li>
+        </ul>
+        <div style="font-size:12.5px;color:#555;padding:10px;background:var(--K-bg);border-radius:2px;margin-top:8px">
+          <strong style="color:var(--K)">빈칸 도출 원리:</strong> P3·P4·P5가 모두 east vs west(방향)를 다룬다 → P2의 빈칸 = <strong>direction</strong>. 이후 내용이 빈칸의 구체적 설명 = Hyponymy 관계.
+        </div>
+      </div>
+      <div id="b01-h" class="tab-pane">
+        <ul class="coh-list">
+          <li class="coh-item"><span class="coh-lbl">Antonymy</span><span class="coh-body">westward(easier) <span class="coh-arr">↔</span> eastward(harder) — 방향의 대립 결속 → 빈칸(direction) 설명</span></li>
+          <li class="coh-item"><span class="coh-lbl">Hyponymy</span><span class="coh-body">direction(빈칸) → westward/eastward(하위어) → baseball/football(더 하위 사례)</span></li>
+          <li class="coh-item"><span class="coh-lbl">Repetition</span><span class="coh-body">eastward/westward 반복 — 방향이 핵심 주제어임을 강조</span></li>
+          <li class="coh-item"><span class="coh-lbl">Shell Noun</span><span class="coh-body">impact/performance — 방향 효과의 결과를 명사로 압축</span></li>
+        </ul>
+      </div>
+      <div id="b01-p" class="tab-pane">
+        <div class="para-chain">
+          <div class="pc-node"><span class="pc-label">지문 표현</span>eastward/westward (반복)</div>
+          <div class="pc-arrow">→</div>
+          <div class="pc-node"><span class="pc-label">Kintsch 명제</span>DEPEND(speed, ___ of travel)</div>
+          <div class="pc-arrow">→</div>
+          <div class="pc-node"><span class="pc-label">빈칸 정답</span><strong>direction</strong><br>(east/west의 상위어)</div>
+        </div>
+        <p style="font-size:12.5px;color:#555;line-height:1.7;margin-top:8px">
+          Halliday Hyponymy 결속: direction(상위) → eastward/westward(하위). 빈칸 이후 전체가 "eastward vs westward"를 설명하므로 빈칸 = 이들의 상위어 = <strong>direction</strong>.
+        </p>
+      </div>
+      <div id="b01-w" class="tab-pane">
+        <div class="wrong-tbl">
+          <div class="wrong-hd">오답 분석 (Frame Semantics 기반)</div>
+          <div class="wr">
+            <div class="wr-type" style="color:var(--M)">② purpose<br>Virus Code</div>
+            <div class="wr-body">여행의 목적(관광·비즈니스)이 적응에 영향줄 것 같다는 상식. 하지만 지문 내 근거 전무. travel 프레임의 관련 요소이나 지문 논리와 무관.</div>
+            <div class="wr-eg">Frame: travel → purpose 연상은 자연스럽지만 지문은 east/west 방향만 다룸</div>
+          </div>
+          <div class="wr">
+            <div class="wr-type" style="color:var(--cobalt)">④ length<br>Size Error</div>
+            <div class="wr-body">여행 기간도 피로에 영향줄 수 있지만, 지문은 "eastward/westward" 대비를 통해 duration이 아닌 direction이 핵심임을 명시.</div>
+            <div class="wr-eg">지문: "easier to fly westward... than eastward" — 같은 기간이라도 방향이 다르면 결과 다름</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="vocab-section">
+      <div class="vocab-title">핵심 어휘</div>
+      <div class="vocab-grid">
+        <div class="vi"><div class="vw">Biological clock</div><div class="vm">생체 시계 — 신체 주기 조절</div></div>
+        <div class="vi"><div class="vw">Jet lag</div><div class="vm">시차 피로 — 시간대 이동 후 부적응</div></div>
+        <div class="vi"><div class="vw">Westward</div><div class="vm">서쪽으로 — 하루 연장, 적응 쉬움</div></div>
+        <div class="vi"><div class="vw">Eastward</div><div class="vm">동쪽으로 — 하루 단축, 적응 어려움</div></div>
+        <div class="vi"><div class="vw">Sizable</div><div class="vm">상당한 — 무시 못할 만큼 큰</div></div>
+      </div>
+    </div>
+
+    <div class="qbox">
+      <span class="qbox-type">다음 빈칸에 들어갈 말로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>speed — 속도</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">②</span>direction — 방향</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">③</span>duration — 기간</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>purpose — 목적</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>cost — 비용</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설 보기</button>
+      <div class="ans-reveal">
+        <strong>정답 ②direction</strong><br>
+        빈칸 이후 전체 = east vs west 방향 대조 → 빈칸 = 이들의 상위어 = direction<br><br>
+        ①speed: Inverse Bug — speed는 종속변수(회복 속도)인데 독립변수 자리에 넣으면 인과 역전<br>
+        ③duration: 지문에 기간 언급 없음. travel 프레임 Frame Extension<br>
+        ④purpose: Virus Code — travel 연상이나 지문 논리 무관<br>
+        ⑤cost: Mismatching — 완전히 다른 프레임
+      </div>
+    </div>
+  </div>
+
+  <!-- ── B02: Time Management ── -->
+  <div class="sec-head" id="b02">
+    <div class="sec-num">Blank 02 · 시간 관리 — 과업 소요 시간 이해 · P→S</div>
+    <h2>한정 조건 구문 — "that comes from achieving what you set out to do"</h2>
+    <p>자신감의 조건 = 매일 하기로 한 일 달성. 그 조건이 충족되려면 → 빈칸 이해가 필수. 빈칸 = 자신감 달성의 장애물 = "과업에 걸리는 시간".</p>
+  </div>
+
+  <div class="pcard">
+    <div class="pmeta">
+      <span class="pid">BLANK-02</span>
+      <span class="qbadge qb-blank">빈칸</span>
+      <span class="scope-tag">빈칸 위치: 조건절 내 — 장애물 규정</span>
+      <span class="macro-tag">🗺 P→S</span>
+    </div>
+    <div class="signal-bar">
+      <span class="sig-tag">한정 조건: that comes from achieving</span>
+      <span class="sig-note">자신감의 전제 조건 파악 → 빈칸이 그 조건 달성의 핵심 정보</span>
+    </div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="en-text">
+          If you want the confidence that comes from achieving what you set out to do each day, then it's important to understand
+          <span class="ann ann-K" data-tip="【Kintsch · 빈칸 = P2】 UNDERSTAND(___)=자신감 달성의 전제. 빈칸 이후 'Over-optimism about what can be achieved within a certain time frame is a problem'이 빈칸을 설명">_______________________.</span>
+          <span class="ann ann-M" data-tip="【Metadiscourse Transition】 'So work on it' = 해결책 신호. Problem → So(해결 촉구) → 구체적 방법 열거">Over-optimism about what can be achieved within a certain time frame is a problem. So work on it.</span>
+          Make a practice of estimating the amount of time needed alongside items on your 'things to do' list, and learn by experience when tasks take a greater or lesser time than expected.
+          <span class="ann ann-H" data-tip="【Halliday Hyponymy】 'available time' = 빈칸(how long things take)의 반대 개념. 과업 시간 이해 → 가용 시간에 맞추기 — 전체가 시간 관리 의미장 형성">Give attention also to fitting the task to the available time.</span>
+          There are some tasks that you can only set about if you have a significant amount of time available. There is no point in trying to gear up for such a task when you only have a short period available. So schedule the time you need for the longer tasks and put the short tasks into the spare moments in between.
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">
+          매일 자신이 하기로 한 일을 성취함으로써 얻는 자신감을 원한다면, <strong>일들이 얼마나 걸릴지(how long things are going to take)</strong>를 이해하는 것이 중요하다. 특정 시간 범위 내에서 달성될 수 있는 것에 대한 과도한 낙관주의가 문제다. 그러니 그것을 개선하라. 할 일 목록 옆에 소요 시간을 추정하는 습관을 들여라.
+          <div class="dis-block" style="margin-top:12px">
+            <div class="dis-title">🩷 담화론 — 빈칸의 Discourse Role</div>
+            <div class="dis-body">
+              빈칸은 <strong>Problem-Solution 구조의 Bridge</strong>:<br>
+              Goal(자신감) → Problem(과도한 낙관주의) → <strong>빈칸 = 문제의 원인 = 시간 파악 부재</strong> → Solution(소요 시간 추정)<br>
+              담화론: 빈칸은 Nucleus(핵심 주장)의 조건절에 위치 = 가장 중요한 정보
+            </div>
+          </div>
+          <div class="cog-block" style="margin-top:10px">
+            <div class="cog-title">🟡 인지언어학 — 작업기억(Working Memory)</div>
+            <div class="cog-body">
+              <strong>Over-optimism = planning fallacy</strong>(Kahneman): 인간은 과업 소요 시간을 체계적으로 과소추정. 빈칸 = "how long things are going to take" = 이 편향의 교정 대상.<br>
+              오답 ①②③⑤는 모두 시간 이해 외의 다른 인지적 프레임을 활성화.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis">
+      <div class="tab-nav" id="navb02">
+        <button class="tbtn on" onclick="tab('b02','k',this)">🔵 Kintsch</button>
+        <button class="tbtn" onclick="tab('b02','f',this)">📋 Flow</button>
+        <button class="tbtn" onclick="tab('b02','w',this)">❌ 오답</button>
+      </div>
+      <div id="b02-k" class="tab-pane on">
+        <ul class="prop-list">
+          <li><span class="pln">P1</span><span>WANT(you, confidence) IF ACHIEVE(set-out-to-do) — 자신감의 조건</span></li>
+          <li class="pl-blank"><span class="pln">P2</span><span>IMPORTANT(understand, <strong>how long things take</strong>) <span class="pl-badge">빈칸 = 핵심 이해 대상</span></span></li>
+          <li><span class="pln">P3</span><span>PROBLEM(over-optimism, time-frame) — P2 비어있는 이유</span></li>
+          <li><span class="pln">P4</span><span>ESTIMATE(time, alongside to-do list) — 해결책 1</span></li>
+          <li><span class="pln">P5</span><span>FIT(task, available-time) — 해결책 2</span></li>
+        </ul>
+        <p style="font-size:12.5px;color:#555;margin-top:8px;line-height:1.7">빈칸 = P2의 내용 = "how long things are going to take". P3의 "over-optimism about what can be achieved within a certain <strong>time frame</strong>"이 P2의 구체화 = 빈칸의 paraphrase.</p>
+      </div>
+      <div id="b02-f" class="tab-pane">
+        <div class="flow-grid">
+          <div class="flow-item"><span class="flow-num">1. 목표 설정</span><div class="flow-en">confidence from achieving set-out-to-do</div><div class="flow-dev"><span class="dev-tag">Shell Noun</span>'confidence' = 달성의 심리적 결과물 압축</div></div>
+          <div class="flow-item"><span class="flow-num">2. 빈칸 (핵심)</span><div class="flow-en">important to understand ___</div><div class="flow-dev"><span class="dev-tag">Frame</span>이후 time frame/time needed/available time이 빈칸 설명</div></div>
+          <div class="flow-item"><span class="flow-num">3. 문제 진단</span><div class="flow-en">Over-optimism about time frame is a problem</div><div class="flow-dev"><span class="dev-tag">Transition</span>So = 해결책 촉구 신호</div></div>
+          <div class="flow-item"><span class="flow-num">4. 해결책</span><div class="flow-en">estimate time + fit task to available time</div><div class="flow-dev"><span class="dev-tag">Repetition</span>time 반복 — 시간 이해가 핵심임을 강조</div></div>
+        </div>
+      </div>
+      <div id="b02-w" class="tab-pane">
+        <div class="wrong-tbl">
+          <div class="wrong-hd">오답 분석</div>
+          <div class="wr">
+            <div class="wr-type" style="color:var(--M)">①<br>Size Error<br>Too Broad</div>
+            <div class="wr-body"><strong>what benefits you can get</strong><br>혜택 이해는 너무 광범위. 지문은 시간 관리의 구체적 조건인 '소요 시간'에 집중.</div>
+            <div class="wr-eg">지문: time frame/time needed/available time → 정답 범위 = 시간</div>
+          </div>
+          <div class="wr">
+            <div class="wr-type" style="color:var(--M)">②<br>Mismatching</div>
+            <div class="wr-body"><strong>how practical your tasks are</strong><br>'실용성' = 지문에 없는 개념. task라는 단어 사용했지만 practical 프레임 = Virus Code.</div>
+            <div class="wr-eg">tasks라는 단어는 있지만 practical(실용적)은 지문의 논점(시간 관리)과 무관</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qbox">
+      <span class="qbox-type">다음 빈칸에 들어갈 말로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>what benefits you can get from your tasks</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>how practical your tasks are</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">③</span>how long things are going to take</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>what motivates you to work harder</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>why you set goals for yourself</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ③how long things are going to take</strong><br>
+      빈칸 이후 "Over-optimism about time frame is a problem" = 빈칸(시간 이해)의 부재를 지적하는 문장.<br>
+      Solution: "estimating the amount of time needed" = 빈칸의 구체적 방법 = paraphrase 확인.</div>
+    </div>
+  </div>
+
+  <!-- ── B03: Red Queen Effect ── -->
+  <div class="sec-head" id="b03">
+    <div class="sec-num">Blank 03 · 붉은 여왕 효과 — 진화의 역설 · Analogy</div>
+    <h2>문학적 유추 → 과학 원리 → 빈칸(귀결) — "제자리에 머문다"</h2>
+    <p>달리고 또 달리지만 제자리 = Red Queen Effect. 여우·토끼가 공진화해도 둘 다 "stay in the same place" — 빈칸은 이 유추의 귀결.</p>
+  </div>
+
+  <div class="pcard">
+    <div class="pmeta">
+      <span class="pid">BLANK-03</span>
+      <span class="qbadge qb-blank">빈칸</span>
+      <span class="scope-tag">빈칸 위치: 결론부 — 유추의 귀결</span>
+      <span class="macro-tag">🗺 Analogy → C→E</span>
+    </div>
+    <div class="signal-bar">
+      <span class="sig-tag">Analogy: 앨리스 경주 → 여우·토끼 → 빈칸(결론)</span>
+      <span class="sig-note">"it takes all the running to keep in the same place" = 빈칸의 직접적 paraphrase</span>
+    </div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="en-text">
+          <span class="ann ann-COG" data-tip="【인지언어학 · Literary Analogy】 앨리스 경주 = 진화 원리의 conceptual metaphor. '달리기=노력, 제자리=상대적 위치 변화 없음' 프레임 설정">In Lewis Carroll's Through the Looking-Glass, the Red Queen takes Alice on a race through the countryside. They run and they run,</span>
+          <span class="ann ann-H" data-tip="【Halliday Repetition + Conjunction】 'run and run' = 엄청난 노력 강조. 'but' = 대조 = 노력(달리기)↔결과(제자리) 의 모순">but then Alice discovers that they're still under the same tree that they started from.</span>
+          The Red Queen explains to Alice: "here, you see,
+          <span class="ann ann-G" data-tip="【Macro · Encapsulation】 이 대사가 빈칸의 직접적 paraphrase. 'takes all the running to keep in the same place' → 빈칸 = 'just stay in place'">it takes all the running you can do, to keep in the same place."</span>
+          <span class="ann ann-K" data-tip="【Kintsch · 유추 명제】 IF FASTER(foxes) THEN FASTER(rabbits) THEN FASTER(foxes) ... → 무한 순환 = 상대적 위치 변화 없음 = 빈칸">Biologists sometimes use this Red Queen Effect to explain an evolutionary principle. If foxes evolve to run faster so they can catch more rabbits, then only the fastest rabbits will live long enough to make a new generation of bunnies that run even faster—in which case, of course, only the fastest foxes will catch enough rabbits to thrive and pass on their genes.</span>
+          Even though they might run, the two species <span class="ann-BLANK" style="display:inline-block;min-width:120px;border-bottom:3px solid var(--teal);background:rgba(15,92,92,.12);padding:0 8px;color:var(--teal);font-weight:700">just stay in place</span>.
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">
+          빨간 여왕이 앨리스에게 "여기서는 제자리에 있으려면 있는 힘껏 달려야 한단다"라고 설명한다. 생물학자들은 이 Red Queen Effect로 진화 원리를 설명한다. 여우가 빨리 진화하면 토끼도 빨라지고, 더 빠른 여우만 살아남고... 이 순환이 계속된다. 아무리 달려도, 두 종은 <strong>제자리에 머문다(just stay in place)</strong>.
+          <div class="dis-block" style="margin-top:12px">
+            <div class="dis-title">🩷 담화론 — 유추 구조 (Analogy RST)</div>
+            <div class="dis-body">
+              <strong>문학적 비유(Satellite 1)</strong>: 앨리스 경주 → "keep in same place" 공식 제시<br>
+              <strong>과학적 적용(Nucleus)</strong>: 여우·토끼 공진화<br>
+              <strong>빈칸(Encapsulation)</strong>: 두 종이 아무리 진화해도 → "just stay in place"<br>
+              → 빈칸 = Satellite 1의 반복 = 유추 구조의 결론
+            </div>
+          </div>
+          <div class="cog-block" style="margin-top:10px">
+            <div class="cog-title">🟡 개념적 은유 — EVOLUTION IS A RACE</div>
+            <div class="cog-body">
+              달리기 은유의 내부 논리:<br>
+              running = 진화 노력 / same tree = 상대적 위치 / keep in same place = 상대적 우위 변화 없음<br>
+              빈칸은 이 은유 구조 안에서 "아무리 달려도 → 제자리"의 귀결을 언어화.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis">
+      <div class="tab-nav" id="navb03">
+        <button class="tbtn on" onclick="tab('b03','k',this)">🔵 Kintsch</button>
+        <button class="tbtn" onclick="tab('b03','w',this)">❌ 오답</button>
+      </div>
+      <div id="b03-k" class="tab-pane on">
+        <ul class="prop-list">
+          <li><span class="pln">유추1</span><span>RUN+RUN(alice,queen) → SAME-PLACE — 문학적 비유</span></li>
+          <li><span class="pln">P1</span><span>EVOLVE-FASTER(foxes) → SURVIVE-FASTER(rabbits) — 공진화 연쇄</span></li>
+          <li><span class="pln">P2</span><span>EVOLVE-FASTER(rabbits) → SURVIVE-FASTER(foxes) — 역방향 연쇄</span></li>
+          <li class="pl-blank"><span class="pln">P3</span><span>RUN(species) → <strong>STAY-IN-SAME-PLACE</strong> <span class="pl-badge">빈칸 = 귀결</span></span></li>
+        </ul>
+        <p style="font-size:12.5px;color:#555;margin-top:8px;padding:10px;background:var(--K-bg);border-radius:2px">
+          유추 확인: "it takes all the running... to keep in the same place" (Red Queen 대사) = 빈칸의 직접 paraphrase. 선지 ①"just stay in place" = 이 대사의 paraphrase.
+        </p>
+      </div>
+      <div id="b03-w" class="tab-pane">
+        <div class="wrong-tbl">
+          <div class="wrong-hd">오답 분석</div>
+          <div class="wr">
+            <div class="wr-type" style="color:var(--M)">②<br>Reverse Logic</div>
+            <div class="wr-body"><strong>end up walking slowly</strong><br>지문은 두 종이 "계속 달린다(run)"고 명시. '천천히 걷게 된다'는 정반대 방향.</div>
+            <div class="wr-eg">지문: "even though they might run" → 여전히 달림. ②는 Reverse Logic</div>
+          </div>
+          <div class="wr">
+            <div class="wr-type" style="color:var(--cobalt)">③<br>Mismatching</div>
+            <div class="wr-body"><strong>never run into each other</strong><br>포식자-피식자 관계에서 '만나지 않는다'는 비논리적. 지문의 핵심은 '상대적 위치 변화 없음'.</div>
+            <div class="wr-eg">frame: 경주 → 만남 없음 연상이지만 진화 맥락에서는 성립 안 됨</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qbox">
+      <span class="qbox-type">다음 빈칸에 들어갈 말로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">①</span>just stay in place — 제자리에 머문다</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>end up walking slowly — 결국 천천히 걷게 된다</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">③</span>never run into each other — 결코 서로 마주치지 않는다</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>grow stronger over time — 시간이 갈수록 강해진다</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>begin to cooperate — 협력하기 시작한다</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ①just stay in place</strong><br>
+      Red Queen 대사 "it takes all the running to <strong>keep in the same place</strong>" = 빈칸의 직접 paraphrase<br>
+      ②Reverse Logic: 지문은 여전히 달린다고 함 ｜ ④Size Error: 강해지는 것은 절대 위치, 지문은 상대적 위치 불변이 핵심</div>
+    </div>
+  </div>
+
+  <!-- ── B04: Everything Finished in Mind ── -->
+  <div class="sec-head" id="b04">
+    <div class="sec-num">Blank 04 · 마음의 설계도 — "through much the same process"</div>
+    <h2>유추 반복 표지 — 빈칸은 마음속에서 이미 결론 지은 것</h2>
+    <p>"through much the same process"(앞 논리 반복) 이후 빈칸 = 사물 제작 유추를 인간 미래 설계에 적용한 귀결.</p>
+  </div>
+  <div class="pcard">
+    <div class="pmeta"><span class="pid">BLANK-04</span><span class="qbadge qb-blank">빈칸</span><span class="scope-tag">빈칸 위치: 결론부 — 유추 귀결</span><span class="macro-tag">🗺 Analogy</span></div>
+    <div class="signal-bar"><span class="sig-tag">through much the same process</span><span class="sig-note">앞 논리(사물 제작) = 뒤 논리(인간 미래 설계) → 빈칸 = 마음속으로 미래에 대해 결론 지은 것</span></div>
+    <div class="pbody">
+      <div class="pcol-en">
+        <div class="en-text">
+          <span class="ann ann-H" data-tip="【Halliday Antonymy】 'finished' ↔ 'started' — 물리적 시작보다 정신적 완성이 선행한다는 역설적 구조 = 빈칸의 핵심 원리">Everything in the world around us was finished in the mind of its creator before it was started.</span>
+          The houses we live in, the cars we drive, and our clothing—all of these began with an idea. Each idea was then studied, refined and perfected before the first nail was driven or the first piece of cloth was cut. Long before the idea was turned into a physical reality,
+          <span class="ann ann-K" data-tip="【Kintsch P2】 PICTURE(mind, finished-product, clearly) = 정신적 시뮬레이션이 먼저 완성됨 = 이후 인간 미래 유추의 근거">the mind had clearly pictured the finished product.</span>
+          The human being designs his or her own future
+          <span class="ann ann-M" data-tip="【Metadiscourse Transition】 'through much the same process' = 앞 유추와 동일 논리 반복 표지. 이후 인간 미래 설계 = 사물 제작과 같은 과정">through much the same process.</span>
+          We begin with an idea about how the future will be. Over a period of time we refine and perfect the vision. Before long, our every thought, decision and activity are all working in harmony to bring into existence what we
+          <span class="ann-BLANK" style="display:inline-block;min-width:160px;border-bottom:3px solid var(--teal);background:rgba(15,92,92,.12);padding:0 8px;color:var(--teal);font-weight:700">have mentally concluded about the future</span>.
+        </div>
+      </div>
+      <div class="pcol-kr">
+        <div class="kr-text">
+          우리 주변의 모든 것은 시작되기 전에 이미 창조자의 마음속에서 완성되어 있었다. 우리가 사는 집, 차, 옷 — 모두 아이디어에서 시작했다. 인간도 거의 같은 과정으로 미래를 설계한다. 아이디어에서 시작해, 비전을 다듬고 완성한다. 머지않아 우리의 모든 생각·결정·행동이 <strong>우리가 미래에 대해 마음속으로 결론 지은 것(what we have mentally concluded about the future)</strong>을 현실로 만들기 위해 조화롭게 작동한다.
+          <div class="cog-block" style="margin-top:12px">
+            <div class="cog-title">🟡 인지언어학 — CREATION IS MENTAL SIMULATION</div>
+            <div class="cog-body">
+              물건 제작 → 인간 미래 유추 구조:<br>
+              "finished in the mind before started" = "정신적 완성 → 물리적 실현" 개념적 은유<br>
+              빈칸 = 이 은유의 인간 미래 적용 귀결 = "마음속으로 결론 지은 미래"<br>
+              오답 ①"didn't have potential to accomplish" = Reverse Logic (부정 방향)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="analysis">
+      <div class="tab-nav" id="navb04">
+        <button class="tbtn on" onclick="tab('b04','k',this)">🔵 Kintsch</button>
+        <button class="tbtn" onclick="tab('b04','w',this)">❌ 오답</button>
+      </div>
+      <div id="b04-k" class="tab-pane on">
+        <ul class="prop-list">
+          <li><span class="pln">유추</span><span>FINISH(mind, product) BEFORE START(physical) — 사물 제작 원리</span></li>
+          <li><span class="pln">P1</span><span>PICTURE(mind, finished-product) — 정신적 시뮬레이션 선행</span></li>
+          <li><span class="pln">P2</span><span>DESIGN(human, future) THROUGH SAME-PROCESS — 유추 적용</span></li>
+          <li class="pl-blank"><span class="pln">P3</span><span>BRING-INTO-EXISTENCE(we, <strong>what-mentally-concluded</strong>) <span class="pl-badge">빈칸 = 귀결</span></span></li>
+        </ul>
+        <p style="font-size:12.5px;color:#555;margin-top:8px;padding:10px;background:var(--K-bg);border-radius:2px">
+          유추 구조: 사물(finished in mind) → 인간 미래(what we conclude in mind). 빈칸 = "마음속으로 결론 지은 것" = 사물의 "finished product"에 해당하는 인간 미래의 표현.
+        </p>
+      </div>
+      <div id="b04-w" class="tab-pane">
+        <div class="wrong-tbl">
+          <div class="wrong-hd">오답 분석</div>
+          <div class="wr">
+            <div class="wr-type" style="color:var(--M)">①<br>Reverse Logic</div>
+            <div class="wr-body"><strong>didn't even have the potential to accomplish</strong><br>지문은 인간이 마음속에서 결론 지은 것을 현실로 만들 수 있다는 긍정적 방향. 부정 방향 = Reverse Logic.</div>
+            <div class="wr-eg">"bring into existence" = 실현한다 → 빈칸은 실현되는 것 = 긍정적 결론</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="qbox">
+      <span class="qbox-type">다음 빈칸에 들어갈 말로 가장 적절한 것은?</span>
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>didn't even have the potential to accomplish</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>have been forced to do by others</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">③</span>have mentally concluded about the future</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>failed to turn into reality before</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>observed in the world around us</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ③have mentally concluded about the future</strong><br>
+      유추: "finished in the mind" = "mentally concluded". "bring into existence" = 현실화 → 빈칸은 그 대상 = 마음속 결론<br>
+      ①Reverse Logic ｜ ④Size Error: 과거 실패는 지문에 없음</div>
+    </div>
+  </div>
+
+  <!-- B05-B13 compact -->
+  <div id="b05" style="margin-top:48px"></div>
+  <script>
+  const blanks = [
+    {id:'b05',num:'05',title:'탁월함이 연결한다 — Excellence connects',signal:'도입부 빈칸 + 결론부 빈칸 — 지문 전체의 주제어',
+     en:`Individuals who perform at a high level in their profession often have instant credibility with others. People admire them, they want to be like them, and they feel connected to them. When they speak, others listen—even if the area of their skill has nothing to do with the advice they give. Think about a world-famous basketball player. He has made more money from endorsements than he ever did playing basketball. Is it because of his knowledge of the products he endorses? No. It's because of what he can do with a basketball. The same can be said of an Olympic medalist swimmer. People listen to him because of what he can do in the pool. And when an actor tells us we should drive a certain car, we don't listen because of his expertise on engines. We listen because we admire his talent. <strong>Excellence</strong> connects. If you possess a high level of ability in an area, others may desire to connect with you because of it.`,
+     kr:`자신의 직업에서 높은 수준으로 수행하는 사람들은 즉각적인 신뢰를 얻는다. 그들이 말하면 듣는다 — 설령 조언이 전문 분야와 무관해도. 농구 선수는 제품 지식이 아닌 농구 실력 때문에 광고 수입을 번다. 배우도 엔진 지식 때문이 아닌 재능 때문에 우리가 듣는다. <strong>Excellence(탁월함)</strong>가 연결한다.`,
+     scope:'빈칸 위치: 결론부 — 지문 전체의 주제어 압축',
+     ans:3,opts:['Knowledge connects','Passion connects','Excellence connects','Expertise connects','Talent connects'],
+     key:'3중 사례(농구/수영/배우)의 공통 귀결: 제품지식/엔진지식이 아닌 탁월한 능력(excellence) → 연결. 빈칸 = 이 귀결의 핵심어.',
+     dis:'담화론: 귀납적 구조(3개 사례→결론). 빈칸은 Encapsulation = 거시명제의 주어. "Excellence connects" = 4단어 Shell Noun 압축.',
+     cog:'인지언어학: ABILITY IS CONNECTION 은유. 지식(knowledge/expertise)과 탁월함(excellence/talent)의 프레임 구분이 핵심. Q&A 자문자답("Is it because...? No.")으로 잘못된 프레임 제거.'},
+    {id:'b06',num:'06',title:'뇌 = 도시 유추 — "no neighborhood works alone"',signal:'so it is with: 앞 유추와 동일 논리. 도시 경제 = 뇌 작동',
+     en:`Think of the brain as a city. If you were to look out over a city and ask "where is the economy located?" you'd see there's no good answer to the question. Instead, the economy emerges from the interaction of all the elements—from the stores and the banks to the merchants and the customers. And so it is with the brain's operation: it doesn't happen in one spot. Just as in a city, no neighborhood of the brain <strong>works alone / in isolation</strong>. In brains and in cities, everything emerges from the interaction between residents, at all scales, locally and distantly.`,
+     kr:`뇌를 도시라고 생각해 보라. 경제가 어디에 위치하느냐는 질문에 답이 없다. 경제는 모든 요소의 상호작용에서 발현된다. 뇌도 마찬가지 — 한 지점에서 작동하지 않는다. 도시에서처럼 뇌의 어떤 특정 영역도 <strong>홀로 작동하지 않는다(works alone/in isolation)</strong>.`,
+     scope:'빈칸 위치: 유추 반복 구조 — 도시=뇌, 경제=뇌기능',
+     ans:2,opts:['produces all the ideas','works alone or in isolation','controls other neighborhoods','stores raw data','creates emotions'],
+     key:'"the economy emerges from interaction(not one spot)" → "so it is with brain" → "no neighborhood ___" = 도시에서 어떤 지역도 혼자 경제를 만들지 않듯, 뇌도 = works alone 부정.',
+     dis:'담화론: so it is with = 유추 반복 표지(Transition). Analogy RST: 도시 경제(Satellite) → 뇌 작동(Nucleus). 빈칸 = Nucleus의 부정 서술어.',
+     cog:'인지언어학: BRAIN IS A CITY 개념적 은유. economy=뇌기능, neighborhood=뇌영역, residents=뉴런. 빈칸은 은유 내부에서 "도시 경제의 지역성 부정"과 평행한 "뇌 영역의 독립성 부정".'},
+    {id:'b07',num:'07',title:'신체가 먼저 — 감정의 신체 기반 이론',signal:'뒤의 설명을 포괄하는 말 — 예시들이 빈칸 내용을 입증',
+     en:`Someone else's body language affects our own body, which then creates an emotional echo that makes us feel accordingly. As Louis Armstrong sang, "When you're smiling, the whole world smiles with you." If copying another's smile makes us feel happy, the emotion of the smiler has been transmitted via our body. Strange as it may sound, this theory states that <strong>emotions arise from our bodies</strong>. For example, our mood can be improved by simply lifting up the corners of our mouth. If people are asked to bite down on a pencil lengthwise (forcing a smile), they judge cartoons funnier. The primacy of the body is sometimes summarized: "I must be afraid, because I'm running."`,
+     kr:`타인의 신체 언어가 내 몸에 영향 → 감정적 메아리. 이상하게 들릴지 모르지만 이 이론은 <strong>감정이 몸에서 발생한다(emotions arise from our bodies)</strong>고 주장한다. 예: 입꼬리를 올리면 기분이 좋아진다. 연필을 물어 억지 미소 = 만화가 더 재미있게 판단됨. "달리고 있으니까 두려운 것이다."`,
+     scope:'빈칸 위치: 이론 진술 — 이후 For example이 빈칸을 입증',
+     ans:2,opts:['language guides our actions','emotions arise from our bodies','body language hides our feelings','we mimic others without awareness','physical activity reduces anxiety'],
+     key:'For example 이후: 입꼬리 올리기→기분 개선, 억지 미소→재미 증가, "달리기→공포" = 모두 신체가 감정에 앞선다는 증거. 빈칸 = 이 증거들이 입증하는 이론 = "emotions arise from our bodies".',
+     dis:'담화론: "Strange as it may sound"(Hedge) + this theory states that = Attribution+Frame marker. 빈칸 = Nucleus(핵심 주장). "For example" 이후 = 모두 Satellite(증거).',
+     cog:'인지언어학: 신체 피드백 이론(James-Lange) + 개념적 은유 "emotional echo" = 감정의 메아리 비유. 빈칸 = 이 이론의 핵심 주장을 한 문장으로 압축.'},
+    {id:'b08',num:'08',title:'희소성이 판매를 촉진한다 — Scarcity Effect',signal:'빈칸이 도입부 — 이후 전체가 빈칸 증명',
+     en:`<strong>Restricting the number of items customers can buy (Scarcity)</strong> boosts sales. Brian Wansink investigated this in 1998. Three supermarkets: unlimited condition (avg 3.3 cans) vs scarce condition with limit (avg 5.3 cans). This suggests scarcity encourages sales. The findings are particularly strong because the test took place in a supermarket with genuine shoppers — not claimed data, not a laboratory.`,
+     kr:`<strong>희소성(Scarcity)</strong>이 판매를 촉진한다. 수프 3.3캔(무제한) vs 5.3캔(제한) — 제한했을 때 60% 더 구매. 실제 매장의 실제 소비자 데이터라 신뢰도 높음.`,
+     scope:'빈칸 위치: 도입부 — 이후 전체가 빈칸의 실험적 증거',
+     ans:3,opts:['Discounting products','Offering variety','Restricting the number of items customers can buy','Advertising frequently','Providing free samples'],
+     key:'결론 문장: "This suggests scarcity encourages sales" = 빈칸의 paraphrase. "제한(限) = 희소성". 빈칸 = "Restricting the number... (Scarcity)". 나머지 선지는 실험 설계와 무관.',
+     dis:'담화론: 도입부 빈칸 = 거시명제의 주어. 이후 실험 설계(Method) → 결과(Result) → 결론(Conclusion) = 전형적 연구 논문 담화 구조. 결론의 "scarcity encourages sales" = 도입부 빈칸의 paraphrase.',
+     cog:'인지언어학: SCARCITY IS VALUABLE 개념적 은유. 제한된 자원 = 가치 상승 프레임. "whereas" = 무제한↔희소 대조 결속으로 빈칸 내용 입증.'},
+    {id:'b09',num:'09',title:'비행 공포 — 감정 vs 논리의 선택',signal:'감정(emotion) ↔ 논리(logic) 대조 → 빈칸 = 감정의 결과',
+     en:`Many people are terrified to fly. The fear stems from lack of control. Decision to drive: based solely on emotion, not logic. Logic says: car crash = 1/5,000 vs plane crash = 1/11,000,000. However, most people choose the option that will cause them the least amount of <strong>anxiety (fear / discomfort)</strong>. Pay attention to the thoughts you have about taking the risk and ensure you are deciding based on facts, not just emotion.`,
+     kr:`논리: 자동차 사고(1/5,000) vs 비행기 사고(1/1,100만). 위험 감수 시 확률이 유리한 쪽을 택해야 하지 않겠는가? 그러나 대부분의 사람들은 가장 적은 <strong>불안(anxiety)</strong>을 일으킬 선택지를 택한다. 감정이 아닌 사실에 근거해 결정하라.`,
+     scope:'빈칸 위치: 결론부 — 감정 선택의 핵심어',
+     ans:4,opts:['effort','embarrassment','expense','anxiety','confusion'],
+     key:'"based solely on emotion, not logic" → 빈칸 = 감정의 구체적 내용 = "anxiety/fear". "terrified"(두려움) + "afraid"(무서움) = 같은 의미장. 빈칸 = 이들의 paraphrase = anxiety.',
+     dis:'담화론: 논리(Logic says: 통계)↔감정(However: 선택) 대조 구조. However = Rebuttal 시작. 빈칸은 Rebuttal의 핵심 내용 = 감정 = anxiety.',
+     cog:'인지언어학: emotion vs logic 이분법 프레임. 빈칸은 emotion 측의 핵심 단어. "terrified/afraid" 반복으로 의미장 형성 → 빈칸 = anxiety(이들의 paraphrase).'},
+    {id:'b10',num:'10',title:'언어적 거세 — 동물 능력의 언어적 약화',signal:'전문 용어를 사용해 ___ 하다 — 구체 사례들이 빈칸 설명',
+     en:`Scientists can be some of the worst offenders—employing technical language to <strong>distance other animals from us / downplay animal abilities</strong>. They call "kissing" in chimps "mouth-to-mouth contact"; they call "friends" "favorite affiliation partners"; they interpret tool use as "qualitatively different." If an animal beats us cognitively, they write it off as instinct. This is what de Waal termed "linguistic castration" — using language to disempower animals and maintain human superiority.`,
+     kr:`과학자들은 전문 용어를 사용해 <strong>동물들을 우리로부터 멀리 떼어놓는다/동물 능력을 약화시킨다</strong>. 침팬지 키스→구강 접촉, 친구→선호 파트너, 도구 제작→질적으로 다른 것. 동물이 인지 과제에서 이기면 본능으로 치부. = de Waal의 "언어적 거세".`,
+     scope:'빈칸 위치: 목적어 — 구체 사례들이 빈칸을 설명',
+     ans:2,opts:['promote animal welfare','distance other animals from us','improve scientific accuracy','celebrate animal diversity','question human superiority'],
+     key:'"kissing→mouth-to-mouth contact" = 정서적 거리 생성. "friends→affiliation partners" = 관계 약화. "instinct not intelligence" = 능력 부정. → 공통 목적 = "동물을 우리로부터 멀리 떼어놓음" = distance animals from us.',
+     dis:'담화론: 빈칸(목적) → 구체 사례(수단) → 결론(linguistic castration). 담화 구조: 주장→증거→명명. van Dijk 거시구조: P(비판 제기)→E(사례)→C(용어 명명).',
+     cog:'인지언어학: 언어가 현실을 구성한다(언어적 상대성). 전문 용어 = 동물-인간 거리 확대 프레임. de Waal의 "linguistic castration" = 언어 행위의 은유적 명명.'},
+    {id:'b11',num:'11',title:'열정이 학습을 만든다 — 관심사가 난독증을 극복',signal:'반전(the opposite) 구조 — 예상과 정반대의 발견',
+     en:`A key to engagement and achievement is providing students with <strong>relevant texts they will be interested in</strong>. Fink interviewed 12 highly successful adults with dyslexia. She expected: reading avoidance. Found: the opposite — enthusiastic readers. Pattern: all had a passionate personal interest. They sought out books to find out more about that interest. What mattered was that they read voraciously.`,
+     kr:`몰입과 성취의 핵심 = 학생들에게 <strong>그들이 관심을 가질 관련 텍스트(relevant texts they will be interested in)</strong> 제공. 난독증 성인 12명: 읽기 회피 예상 → 정반대: 열정적 독자. 공통 패턴: 모두 개인적 관심사에 열정적 → 그 관심사 때문에 탐독.`,
+     scope:'빈칸 위치: 도입부 — 이후 실증 연구가 증거',
+     ans:4,opts:['examples from official textbooks','structured learning materials','quiet study environments','relevant texts they will be interested in','advanced vocabulary exercises'],
+     key:'"passionate in personal interest" → "read voraciously to find out more" = 관심사 있는 텍스트를 읽음. 빈칸 = "relevant texts they will be interested in" = 이 패턴의 교육적 함의.',
+     dis:'담화론: 빈칸(핵심 주장) → 연구 소개(Attribution) → 반전(While expected...found opposite) → 패턴(personal interest) → 결론. 빈칸 = 연구 결론의 paraphrase.',
+     cog:'인지언어학: "relevant" = 학습자 스키마와 연결. 관심사 = prior knowledge frame 활성화. 난독증 극복 = frame activation이 장애를 뛰어넘는 인지 현상.'},
+    {id:'b12',num:'12',title:'능력 = 존재 — 성과가 유일한 잣대가 될 때의 위험',signal:'"However ability may be defined, a problem occurs when ___"',
+     en:`For many people, ability refers to intellectual competence... You could also define ability in terms of skill... Some focus on attractiveness... However ability may be defined, a problem occurs when <strong>it becomes the sole determinant of one's self-worth / ability is seen as a measure of a person's value</strong>. The performance becomes the only measure of the person; nothing else is taken into account. An outstanding performance means an outstanding person; an average performance means an average person. Period.`,
+     kr:`능력의 다양한 정의(지성/기술/매력/최신기기...). 그러나 어떻게 정의되든, 문제는 <strong>그것이 자아 가치의 유일한 결정 요소가 될 때</strong> 발생한다. 수행이 그 사람의 유일한 척도가 된다. 뛰어난 수행 = 뛰어난 사람; 평범한 수행 = 평범한 사람. 끝.`,
+     scope:'빈칸 위치: 중간 — 문제 규정',
+     ans:3,opts:['ability varies among individuals','it is difficult to achieve','it becomes the sole determinant of one\'s self-worth','people compare themselves to others','ability is not recognized by others'],
+     key:'"The performance becomes the only measure of the person" = 빈칸의 구체화. "nothing else is taken into account" = 능력 외 다른 것 무시. → 빈칸 = "능력이 자아 가치의 유일한 척도가 될 때".',
+     dis:'담화론: "However A may be defined, a problem occurs when" = 보편화 표지(whatever)+문제 규정. 빈칸 = Problem 정의. 이후 = Problem의 구체적 결과 상술.',
+     cog:'인지언어학: PERFORMANCE IS IDENTITY 개념적 은유. "Period" = 단호한 단절 표지. 빈칸 후 병렬 구조(outstanding=outstanding / average=average) = 은유의 논리적 귀결.'},
+    {id:'b13',num:'13',title:'시각 시스템의 적응력 — Stratton의 역전 안경 실험',signal:'"This" 앞 내용 가리킴 — 실험 내용을 압축하는 한 단어',
+     en:`A remarkable characteristic of the visual system is that it has the ability of <strong>adapting itself / self-adaptation</strong>. Stratton wore reversing glasses (world upside down) for several days. Initially: great difficulty. With time: adjusted, able to act normally. Even saw it upright when concentrated. When taking off glasses: problems again. Fortunately: perception reversed, everything returned to normal after one day.`,
+     kr:`시각 시스템의 놀라운 특징: <strong>스스로를 적응시키는 능력(adapting itself / self-adaptation)</strong>. 스트랫턴 실험: 역전 안경 착용→처음엔 어려움→시간 지나면 정상 작동→안경 벗으면 또 혼란→하루 후 정상. = 시각 시스템이 새 자극에도 적응함을 증명.`,
+     scope:'빈칸 위치: 도입부 — 실험 전체가 빈칸의 증거',
+     ans:2,opts:['processing information quickly','adapting to new visual stimuli','visualizing ideas mentally','detecting small differences','creating emotional responses'],
+     key:'실험 구조: 역전 안경 → 처음 어려움 → 적응 → 정상화 = 빈칸의 증거. "adjusted to the new stimuli" = 빈칸(adapting)의 구체화. 안경 벗을 때 재혼란 = 이미 적응했음을 역증명.',
+     dis:'담화론: 빈칸(주장) → Stratton 실험(Attribution+증거) → 결론(fortunately returned to normal). 이중 적응(안경착용→정상화, 안경제거→재혼란) = 같은 적응 능력의 양방향 증거.',
+     cog:'인지언어학: 신경가소성(plasticity) 개념. 시각 시스템의 "rewiring" = 물리적 재배선 은유. "upside down"↔"upright" = 세계 orientation의 이분법. 빈칸 = 이 모든 실험의 상위 개념 = adaptability.'},
+  ];
+
+  function renderBlanks() {
+    let html = '';
+    blanks.forEach((b,idx) => {
+      const ans = b.ans;
+      html += `
+      <div class="sec-head" id="${b.id}" style="${idx>0?'margin-top:48px':''}">
+        <div class="sec-num">Blank ${b.num} · ${b.title}</div>
+        <h2>${b.signal}</h2>
+      </div>
+      <div class="pcard">
+        <div class="pmeta"><span class="pid">BLANK-${b.num}</span><span class="qbadge qb-blank">빈칸</span><span class="scope-tag">${b.scope}</span></div>
+        <div class="pbody">
+          <div class="pcol-en"><div class="en-text">${b.en}</div></div>
+          <div class="pcol-kr"><div class="kr-text">${b.kr}
+            <div class="dis-block" style="margin-top:12px"><div class="dis-title">🩷 담화론</div><div class="dis-body">${b.dis}</div></div>
+            <div class="cog-block" style="margin-top:8px"><div class="cog-title">🟡 인지언어학</div><div class="cog-body">${b.cog}</div></div>
+          </div></div>
+        </div>
+        <div class="analysis">
+          <div style="padding:12px 0"><div style="font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--K);letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px">🔵 거시명제 기반 빈칸 도출</div>
+          <div style="font-size:12.5px;color:#333;line-height:1.7;padding:10px;background:var(--K-bg);border-radius:2px">${b.key}</div></div>
+        </div>
+        <div class="qbox">
+          <span class="qbox-type">다음 빈칸에 들어갈 말로 가장 적절한 것은?</span>
+          <ul class="opts">
+            ${b.opts.map((o,i)=>`<li class="opt" onclick="sel(this,'${i+1===ans?'correct':'wrong'}')" ><span class="on">${['①','②','③','④','⑤'][i]}</span>${o}</li>`).join('')}
+          </ul>
+          <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+          <div class="ans-reveal"><strong>정답 ${['①','②','③','④','⑤'][ans-1]}</strong> — ${b.opts[ans-1]}</div>
+        </div>
+      </div>`;
+    });
+    const container = document.getElementById('b05');
+    container.outerHTML = html;
+  }
+  renderBlanks();
+  </script>
+
+</section>
+
+<!-- ══════════════ PRACTICE ══════════════ -->
+<section id="practice" class="page">
+  <div style="background:var(--teal);color:#fff;padding:20px 24px;margin-bottom:24px">
+    <h3 style="font-family:'Noto Serif KR',serif;font-size:20px;margin-bottom:6px">실전 문제편 — 빈칸 추론 변형</h3>
+    <p style="font-size:13px;color:rgba(255,255,255,.6)">원문 구조는 동일하되 소재·단어를 변형. 이론 적용 능력을 검증한다.</p>
+  </div>
+
+  <!-- Prac 1: Jet lag → Athlete recovery -->
+  <div class="practice-card">
+    <div class="practice-meta"><span class="pid">PRAC-B01</span><span class="qbadge qb-blank">빈칸</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#888">BLANK-01 구조 변형</span></div>
+    <div class="practice-grid">
+      <div class="prac-col" style="border-right:1px solid var(--border-lt)">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--teal);letter-spacing:.15em;margin-bottom:10px">원문</div>
+        People differ in how quickly they can reset their biological clocks to overcome jet lag, and the speed of recovery depends on the <span style="border-bottom:2px solid var(--teal);font-weight:700;color:var(--teal)">direction</span> of travel. Generally, it's easier to fly westward and lengthen your day than it is to fly eastward and shorten it...
+      </div>
+      <div class="prac-col">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--cobalt);letter-spacing:.15em;margin-bottom:10px">변형 (운동 회복)</div>
+        Athletes differ in how effectively they can repair muscle tissue to overcome physical fatigue, and the speed of recovery depends on the __________ of rest. Generally, it is easier to engage in "active recovery," such as light jogging or swimming, and stimulate blood flow than it is to choose "passive recovery" and remain completely still. This active-passive difference in recuperation is sizable enough to have an impact on the performance of tournament players.
+      </div>
+    </div>
+    <div style="padding:12px 16px;background:var(--cream);border-top:1px solid var(--border)">
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>duration — 기간</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">②</span>location — 장소</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">③</span>method — 방법</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>timing — 시기</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>cost — 비용</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ③method</strong><br>
+      원문 direction(동쪽/서쪽) → 변형 method(능동/수동 회복). 구조 동일: 빈칸 이후 두 가지 방법 대조(active↔passive) = 빈칸의 Hyponymy 설명.<br>
+      Kintsch: DEPEND(recovery-speed, <strong>method</strong>-of-rest). method의 하위 = active/passive.</div>
+    </div>
+  </div>
+
+  <!-- Prac 2: Body language → Power posture -->
+  <div class="practice-card">
+    <div class="practice-meta"><span class="pid">PRAC-B07</span><span class="qbadge qb-blank">빈칸</span><span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#888">BLANK-07 구조 변형</span></div>
+    <div class="practice-grid">
+      <div class="prac-col" style="border-right:1px solid var(--border-lt)">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--teal);letter-spacing:.15em;margin-bottom:10px">원문 핵심</div>
+        Strange as it may sound, this theory states that <span style="border-bottom:2px solid var(--teal);font-weight:700;color:var(--teal)">emotions arise from our bodies</span>. For example... lifting corners of mouth → mood improved. Pencil bite → cartoons funnier. "I must be afraid, because I'm running."
+      </div>
+      <div class="prac-col">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;color:var(--cobalt);letter-spacing:.15em;margin-bottom:10px">변형 (파워 포즈)</div>
+        Someone else's confident posture affects our own perception of them, which then creates a psychological echo that makes us act more decisively. Interesting as it may sound, this theory states that ______________________________. For example, our self-confidence can be improved by simply standing with our feet apart and hands on our hips. If people are asked to hold this "high-power pose" for two minutes, they report feeling more powerful and take more risks. "I must feel powerful, because I am standing tall."
+      </div>
+    </div>
+    <div style="padding:12px 16px;background:var(--cream);border-top:1px solid var(--border)">
+      <ul class="opts">
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">①</span>words shape our thoughts</li>
+        <li class="opt" onclick="sel(this,'correct')"><span class="on">②</span>confidence originates from our postures</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">③</span>social status determines our health</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">④</span>physical exercise prevents anxiety</li>
+        <li class="opt" onclick="sel(this,'wrong')"><span class="on">⑤</span>emotions are contagious among people</li>
+      </ul>
+      <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+      <div class="ans-reveal"><strong>정답 ②confidence originates from our postures</strong><br>
+      원문 구조: "emotions arise from our bodies" → 변형: "confidence originates from our postures"<br>
+      원문 증거(입꼬리→기분) → 변형 증거(파워포즈→자신감). 동일한 신체→감정 인과 구조. "I must be afraid, because I'm running" → "I must feel powerful, because I am standing tall" = 직접 paraphrase.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section class="page">
+  <div class="checklist">
+    <div class="cl-eye">Blank Verification Checklist · 빈칸 4단계 검증</div>
+    <div class="cl-title">이 4단계로 모든 빈칸을 해결한다</div>
+    <div class="cl-grid">
+      <div class="cl-card"><div class="cl-step">Step 1</div><div class="cl-name">빈칸 범위 파악</div><div class="cl-desc">빈칸 이후가 빈칸을 설명하는가(도입부)? 빈칸 이전 전체가 빈칸을 향하는가(결론부)? 유추 구조인가?</div></div>
+      <div class="cl-card"><div class="cl-step">Step 2</div><div class="cl-name">Paraphrase 추적</div><div class="cl-desc">지문 내의 Synonymy·Hyponymy·Antonymy·Repetition을 추적. 빈칸 = 이들의 상위 개념이나 귀결.</div></div>
+      <div class="cl-card"><div class="cl-step">Step 3</div><div class="cl-name">Size Error 검사</div><div class="cl-desc">선지가 지문보다 너무 좁거나(Too Narrow) 너무 넓은가(Too Broad)? 정답은 지문이 다루는 정확한 범위.</div></div>
+      <div class="cl-card"><div class="cl-step">Step 4</div><div class="cl-name">Virus Code 검사</div><div class="cl-desc">지문 단어가 포함된 선지 → 논리 역할 확인. Frame Confusion(연상 가능하지만 지문 무관) 제거.</div></div>
+      <div class="cl-card"><div class="cl-step">Bonus</div><div class="cl-name">거시명제 대조</div><div class="cl-desc">내가 고른 빈칸 정답으로 거시명제를 완성하면 지문 전체가 논리적으로 성립하는가? 맥락 안에서 판단하라.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>수능 논리력 완전판 — Part 2. 빈칸 추론</strong>
+  Kintsch (1998) · van Dijk (1977) · Fillmore (1982) · Lakoff &amp; Johnson (1980) · Hyland (2005) · Halliday &amp; Hasan (1976)<br>
+  Dave T. 원저 기반 HTML 통합판 · 고1 모의고사 지문 분석<br><br>
+  <a href="논리력_Part1_주장요지_완전판.html">← Part 1: 주장·요지</a> &nbsp;·&nbsp;
+  <a href="javascript:void(0)" onclick="var el=document.getElementById('top');if(el){var top=0,o=el;while(o){top+=o.offsetTop||0;o=o.offsetParent;}window.scrollTo(0,top-60);}">↑ 처음으로</a> &nbsp;·&nbsp;
+  <a href="논리력_Part345_주제순서삽입_완전판.html">Part 3: 주제문 →</a>
+</footer>
+
+<script>
+
+// Tab switching
+function tab(prefix, name, btn) {
+  try {
+    document.querySelectorAll('[id^="' + prefix + '-"]').forEach(function(p){ p.classList.remove('on'); });
+    var target = document.getElementById(prefix + '-' + name);
+    if (target) target.classList.add('on');
+    var navEl = document.getElementById('nav' + prefix);
+    if (navEl) navEl.querySelectorAll('.tbtn').forEach(function(b){ b.classList.remove('on'); });
+    if (btn) btn.classList.add('on');
+  } catch(e) {}
+}
+
+// Option select
+function sel(el, type) {
+  try {
+    el.parentElement.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('correct','wrong'); });
+    el.classList.add(type);
+  } catch(e) {}
+}
+
+// Toggle answer
+function tog(btn) {
+  try {
+    var r = btn.nextElementSibling;
+    if (!r) return;
+    r.classList.toggle('show');
+    btn.textContent = r.classList.contains('show') ? '▲ 해설 닫기' : '▼ 정답·해설 보기';
+  } catch(e) {}
+}
+
+// pickMark (insert problems)
+function pickMark(el) {
+  try {
+    document.querySelectorAll('.ins-mark').forEach(function(m){ m.classList.remove('chosen'); });
+    el.classList.add('chosen');
+  } catch(e) {}
+}
+
+// Nav scroll highlight
+function updateNav() {
+  try {
+    var cur = '';
+    document.querySelectorAll('[id]').forEach(function(s) {
+      if (window.scrollY >= s.offsetTop - 90) cur = s.id;
+    });
+    document.querySelectorAll('.nav a').forEach(function(a) {
+      a.classList.remove('active');
+      var oc = a.getAttribute('onclick') || '';
+      if (cur && oc.indexOf("'" + cur + "'") > -1) a.classList.add('active');
+    });
+  } catch(e) {}
+}
+window.addEventListener('scroll', updateNav, {passive:true});
+</script>
+
+<!-- ══ 빈칸 B03·B07·B08·B10 보완 ══ -->
+<section class="page" id="blanks-fix">
+<div class="sec-head" style="margin-top:0">
+  <div class="sec-num">Blank 03·07·08·10 · 빈칸 보완</div>
+  <h2>붉은여왕 · 신체→감정 · 희소성 · 언어적거세 — 본문에 누락된 지문 추가</h2>
+</div>
+<script>
+const blanksFixed = [
+  {id:'b03f',num:'03',title:'붉은 여왕 효과 — 제자리에 머문다 (P44)',
+   en:`In Lewis Carroll's Through the Looking-Glass, the Red Queen takes Alice on a race through the countryside. They run and they run, but then Alice discovers that they're still under the same tree that they started from. The Red Queen explains: "here, you see, it takes all the running you can do, to keep in the same place." Biologists sometimes use this Red Queen Effect to explain an evolutionary principle. If foxes evolve to run faster so they can catch more rabbits, then only the fastest rabbits will live long enough to make a new generation that runs even faster—in which case, only the fastest foxes will catch enough rabbits to thrive. Even though they might run, the two species <span style="border-bottom:3px solid var(--teal);background:rgba(15,92,92,.12);padding:0 8px;font-weight:700;color:var(--teal)">just stay in place</span>.`,
+   kr:`앨리스와 붉은 여왕이 달려도 같은 나무 아래에 있다. "제자리에 있으려면 있는 힘껏 달려야 한다." 생물학자들은 이를 진화 원리로 활용한다. 여우가 빨라지면 토끼도 빨라지고, 또 여우가 빨라진다... 아무리 달려도 두 종은 제자리에 머문다.`,
+   ans:1, opts:['just stay in place','keep getting faster','lose their speed','run in circles','change their direction'],
+   key:'도입부 Red Queen 대사 "keep in the same place" = 정답의 직접 paraphrase. 진화 순환 = 상대적 위치 불변.'},
+  {id:'b07f',num:'07',title:'신체가 먼저 — 감정의 신체 기반 이론 (P48)',
+   en:`Someone else's body language affects our own body, which then creates an emotional echo that makes us feel accordingly. As Louis Armstrong sang, "When you're smiling, the whole world smiles with you." If copying another's smile makes us feel happy, the emotion of the smiler has been transmitted via our body. Strange as it may sound, this theory states that <span style="border-bottom:3px solid var(--teal);background:rgba(15,92,92,.12);padding:0 8px;font-weight:700;color:var(--teal)">emotions arise from our bodies</span>. For example, our mood can be improved by simply lifting up the corners of our mouth. If people are asked to bite down on a pencil lengthwise (forcing a smile-like shape), they judge cartoons funnier. The primacy of the body is summarized in: "I must be afraid, because I'm running."`,
+   kr:`타인의 몸짓 언어가 내 몸에 영향 → 감정적 메아리. 이 이론은 <strong>감정이 몸에서 발생한다</strong>고 주장한다. 입꼬리 올리기→기분 개선. 억지 미소→만화가 더 재미있음. "달리고 있으니 두려운 것이다."`,
+   ans:2, opts:['language guides our actions','emotions arise from our bodies','body language hides our feelings','physical health determines mood','we mirror others automatically'],
+   key:'"For example" 이후 증거들(입꼬리·연필·달리기)이 모두 신체→감정 방향 = 빈칸 = "emotions arise from our bodies"'},
+  {id:'b08f',num:'08',title:'희소성이 판매를 촉진한다 (P49)',
+   en:`<span style="border-bottom:3px solid var(--teal);background:rgba(15,92,92,.12);padding:0 8px;font-weight:700;color:var(--teal)">Restricting the number of items customers can buy</span> boosts sales. Brian Wansink investigated this in 1998. He persuaded three supermarkets to offer Campbell's soup at a small discount: 79 cents rather than 89 cents. In an unlimited condition, shoppers bought 3.3 cans on average, whereas in the scarce condition, they bought 5.3. This suggests scarcity encourages sales. The findings are particularly strong because the test took place in a supermarket with genuine shoppers—it didn't rely on claimed data, nor was it held in a laboratory.`,
+   kr:`<strong>고객이 구매할 수 있는 품목의 수를 제한하는 것</strong>이 판매를 촉진한다. 수프 실험: 무제한 3.3캔 vs 제한 5.3캔. 희소성이 판매를 촉진함을 시사. 실제 매장의 실제 소비자 데이터라 신뢰도 높음.`,
+   ans:1, opts:['Restricting the number of items customers can buy','Discounting prices significantly','Displaying products prominently','Offering free samples','Training sales staff effectively'],
+   key:'"This suggests scarcity encourages sales" = 결론 = 빈칸의 paraphrase. 빈칸 = Scarcity = "제한(Restricting)".'},
+  {id:'b10f',num:'10',title:'언어적 거세 — 동물 능력의 언어적 약화 (P51)',
+   en:`The famous primatologist Frans de Waal says humans downplay similarities between us and other animals to maintain our spot at the top of our imaginary ladder. Scientists can be some of the worst offenders—employing technical language to <span style="border-bottom:3px solid var(--teal);background:rgba(15,92,92,.12);padding:0 8px;font-weight:700;color:var(--teal)">distance other animals from us</span>. They call "kissing" in chimps "mouth-to-mouth contact"; they call "friends" between primates "favorite affiliation partners"; they interpret evidence showing crows and chimps can make tools as being qualitatively different. If an animal beats us cognitively, they write it off as instinct, not intelligence. This is what de Waal has termed "linguistic castration."`,
+   kr:`과학자들은 전문 용어를 사용해 <strong>동물들을 우리로부터 멀리 떼어놓는다</strong>. 침팬지 키스→구강 접촉, 친구→선호 파트너, 도구 제작→질적으로 다른 것, 인지 능력→본능. = de Waal의 "언어적 거세".`,
+   ans:2, opts:['promote animal welfare','distance other animals from us','improve scientific accuracy','enhance our understanding of nature','celebrate animal intelligence'],
+   key:'사례들(키스/친구/도구/본능)이 공통적으로 "동물을 인간에서 멀리하는" 목적. distance animals from us = 거시명제.'},
+];
+
+function renderBlanksFixed() {
+  try {
+  let h = '';
+    blanksFixed.forEach(p => {
+      const ans = p.ans;
+      h += `
+      <div class="pcard" id="${p.id}">
+        <div class="pmeta"><span class="pid">BLANK-${p.num} · ${p.title}</span><span class="qbadge qb-blank">빈칸</span></div>
+        <div class="pbody">
+          <div class="pcol-en"><div class="en-text">${p.en}</div></div>
+          <div class="pcol-kr"><div class="kr-text">${p.kr}
+            <div class="scope-box" style="margin-top:10px">
+              <div class="scope-title">빈칸 도출 논리</div>
+              <div style="font-size:12.5px;color:#333;line-height:1.7">${p.key}</div>
+            </div>
+          </div></div>
+        </div>
+        <div class="qbox">
+          <span class="qbox-type">다음 빈칸에 들어갈 말로 가장 적절한 것은?</span>
+          <ul class="opts">
+            ${p.opts.map((o,i)=>`<li class="opt" onclick="sel(this,'${i+1===ans?'correct':'wrong'}')" ><span class="on">${['①','②','③','④','⑤'][i]}</span>${o}</li>`).join('')}
+          </ul>
+          <button class="show-btn" onclick="tog(this)">▼ 정답·해설</button>
+          <div class="ans-reveal"><strong>정답 ${['①','②','③','④','⑤'][ans-1]}</strong> — ${p.key}</div>
+        </div>
+      </div>`;
+    });
+    (function(){var _e=document.getElementById('blanks-fix-anchor');if(_e){_e.outerHTML=h;}})()
+  } catch(e) { console.warn("Render error:", e); }
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  try { renderBlanksFixed(); } catch(e) { console.warn("renderBlanksFixed error:", e); }
+});</script>
+<div id="blanks-fix-anchor"></div>
+</section>
+
+</body>
+</html>
